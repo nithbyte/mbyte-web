@@ -287,8 +287,9 @@ export default function TenantDetailsPage() {
       setPasswordError("Please enter a new password.");
       return;
     }
-    if (newPassword.length < 6) {
-      setPasswordError("Password must be at least 6 characters.");
+    if (newPassword.length < 10) {
+      // Server enforces the full policy (character mix, no common words); this is a fast pre-check.
+      setPasswordError("Password must be at least 10 characters and mix upper/lowercase letters, numbers or symbols.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -1261,7 +1262,7 @@ export default function TenantDetailsPage() {
                 type={showNewPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter at least 6 characters"
+                placeholder="At least 10 characters, mixing upper/lowercase, numbers or symbols"
                 className="h-10 w-full rounded-xl border border-slate-200 px-3 pr-20 text-xs text-slate-900 focus:border-[#FF6B00] focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 font-mono"
               />
               <div className="absolute right-2 top-2 flex items-center gap-1">

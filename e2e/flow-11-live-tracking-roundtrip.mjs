@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -55,7 +57,7 @@ export async function runFlow11() {
     // 2. Admin toggles durga m ON
     const durgaRow = adminPage
       .locator('div, li, tr')
-      .filter({ hasText: /durga/i })
+      .filter({ hasText: FIXTURE_RE.mrName })
       .filter({ has: adminPage.locator('button[role="switch"]') })
       .last();
     const toggleBtn = durgaRow.locator('button[role="switch"]').first();

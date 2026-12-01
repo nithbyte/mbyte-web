@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -46,7 +48,7 @@ export async function runFlow16() {
     // 2. Verify Admin sees durga conversation & opens thread
     const adminChatTxt = await adminPage.evaluate(() => document.body.innerText);
     assert(/Chat|Message|Conversation|durga/i.test(adminChatTxt), 'Admin /chat did not render expected UI');
-    const durgaConv = adminPage.locator('main button, main div, main li').filter({ hasText: /durga/i }).last();
+    const durgaConv = adminPage.locator('main button, main div, main li').filter({ hasText: FIXTURE_RE.mrName }).last();
     if (await durgaConv.isVisible().catch(() => false)) {
       await durgaConv.click();
       await waitForIdle(adminPage, 800);
@@ -65,7 +67,7 @@ export async function runFlow16() {
     // 3. Verify MR sees mathu conversation & opens thread
     const mrChatTxt = await mrPage.evaluate(() => document.body.innerText);
     assert(/Chat|Message|mathu|Conversation/i.test(mrChatTxt), 'MR Chat tab did not render expected UI');
-    const mathuConv = mrPage.getByText(/mathu/i).last();
+    const mathuConv = mrPage.getByText(FIXTURE_RE.adminName).last();
     if (await mathuConv.isVisible().catch(() => false)) {
       await mathuConv.click();
       await waitForIdle(mrPage, 1000);

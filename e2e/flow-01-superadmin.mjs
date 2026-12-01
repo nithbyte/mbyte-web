@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -100,7 +102,7 @@ export async function runFlow01() {
     await page.goto(`${URLS.ADMIN}/companies`, { waitUntil: 'domcontentloaded' });
     await waitForIdle(page, 900);
     const companiesText = await page.evaluate(() => document.body.innerText);
-    assert(/koveldesigns/i.test(companiesText), 'Expected koveldesigns company on /companies page');
+    assert(FIXTURE_RE.company.test(companiesText), 'Expected koveldesigns company on /companies page');
 
     // Test Add Company modal open/close
     const addCompanyBtn = page.locator('button:has-text("Add Company"), button:has-text("New Company"), button:has-text("Register Company")').first();
@@ -146,7 +148,7 @@ export async function runFlow01() {
     await page.waitForTimeout(300);
     const searchInput = page.locator('header input[placeholder*="Search" i], input[placeholder*="Search" i]').first();
     if (await searchInput.isVisible().catch(() => false)) {
-      await searchInput.fill('kovel');
+      await searchInput.fill(FIXTURE.company);
       await page.waitForTimeout(450);
       await searchInput.fill('');
       await page.keyboard.press('Escape');

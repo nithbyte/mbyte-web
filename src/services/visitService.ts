@@ -298,7 +298,8 @@ export const visitService = {
         )
       );
       if (dates.length > 0) return dates.sort().reverse();
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -318,7 +319,8 @@ export const visitService = {
       if (res && res.id) {
         return mapApiVisit(res);
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -376,6 +378,7 @@ export const visitService = {
         return mapped;
       }
     } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       console.warn('Real POST /visits failed, using mock:', err);
     }
     // Mock fallback

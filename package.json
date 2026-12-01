@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "npx tsx scripts/test-services.ts",
-    "test:e2e": "node e2e/run-all.mjs"
+    "test:e2e": "node e2e/run-all.mjs",
+    "test:unit": "npx tsx --test scripts/test-unit.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.1",

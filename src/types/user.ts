@@ -162,6 +162,8 @@ export interface MRListItem {
   };
   monthlyTarget: number;
   monthlyAchieved: number;
+  /** Monthly visit target from the current month's Target record (0 when none is set). */
+  visitTarget?: number;
   achievementRate: number;
   performanceStatus: "AHEAD" | "ON_TRACK" | "BELOW_TARGET";
   ordersCount: number;

@@ -1,4 +1,4 @@
-import { apiClient } from "@/lib/api-client";
+import { apiClient, isMockFallbackAllowed } from "@/lib/api-client";
 import {
   Conversation,
   ChatMessage,
@@ -377,7 +377,8 @@ export const chatService = {
           id: data.id || data.callId,
         };
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -467,7 +468,8 @@ export const chatService = {
     try {
       const res = await apiClient.post<any>(`/chat/calls/${callId}/respond`, { status });
       return res?.data || res;
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -492,7 +494,8 @@ export const chatService = {
         payload: signalPayload,
       });
       return res?.data || res;
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -534,7 +537,8 @@ export const chatService = {
     try {
       const res = await apiClient.post<any>(`/chat/calls/${callId}/end`);
       return res?.data || res;
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 

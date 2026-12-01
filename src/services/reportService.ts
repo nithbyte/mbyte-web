@@ -29,6 +29,13 @@ import type {
 } from "../types";
 import { visitService } from "./visitService";
 
+/** Backend expects a 1-12 month. Uses the selected report date when given, otherwise the current month. */
+export function resolveReportPeriod(date?: string): { year: number; month: number } {
+  const parsed = date ? new Date(`${date.slice(0, 10)}T00:00:00`) : new Date();
+  const d = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  return { year: d.getFullYear(), month: d.getMonth() + 1 };
+}
+
 interface RawMRItem {
   id: string;
   employeeCode?: string;
@@ -217,7 +224,7 @@ export const reportService = {
   // 2. MR PERFORMANCE REPORT
   async getMRPerformanceReport(filters?: ReportFilterParams): Promise<MRPerformanceReportData> {
     try {
-      const queryParams: Record<string, any> = { year: 2026, month: 10 };
+      const queryParams: Record<string, any> = resolveReportPeriod(filters?.date);
       if (filters?.territoryId && filters.territoryId !== "ALL") queryParams.territoryId = filters.territoryId;
       if (filters?.mrId && filters.mrId !== "ALL") queryParams.mrId = filters.mrId;
 
@@ -864,7 +871,7 @@ export const reportService = {
   // 6. TARGET ACHIEVEMENT REPORT
   async getTargetAchievementReport(filters?: ReportFilterParams): Promise<TargetAchievementReportData> {
     try {
-      const queryParams: Record<string, any> = { year: 2026, month: 10 };
+      const queryParams: Record<string, any> = resolveReportPeriod(filters?.date);
       if (filters?.territoryId && filters.territoryId !== "ALL") queryParams.territoryId = filters.territoryId;
       if (filters?.mrId && filters.mrId !== "ALL") queryParams.mrId = filters.mrId;
 

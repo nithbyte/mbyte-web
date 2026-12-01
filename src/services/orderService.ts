@@ -188,7 +188,8 @@ export const orderService = {
       if (res && res.id) {
         return mapApiOrder(res);
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 

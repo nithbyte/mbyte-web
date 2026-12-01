@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   CREDS,
   launchBrowser,
   attachMonitors,
@@ -58,7 +60,7 @@ export async function runFlow15() {
       page,
       'Detailing Campaigns',
       (txt) => {
-        assert(/Heart day/i.test(txt), `Active campaign "Heart day" NOT displayed in MR Campaigns! Got: ${txt.slice(0, 400)}`);
+        assert(FIXTURE_RE.campaign.test(txt), `Active campaign "Heart day" NOT displayed in MR Campaigns! Got: ${txt.slice(0, 400)}`);
         assert(!/No Active Campaigns/i.test(txt), 'MR Campaigns erroneously displayed "No Active Campaigns"');
       },
       'Detailing Campaigns ("Heart day" visible)',

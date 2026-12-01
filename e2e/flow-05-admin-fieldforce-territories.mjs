@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -24,7 +26,7 @@ export async function runFlow05() {
     await page.goto(`${URLS.ADMIN}/field-force`, { waitUntil: 'domcontentloaded' });
     await waitForIdle(page, 900);
     let txt = await page.evaluate(() => document.body.innerText);
-    assert(/durga/i.test(txt), 'durga m not rendered on /field-force');
+    assert(FIXTURE_RE.mrName.test(txt), 'durga m not rendered on /field-force');
     assert(!/\bNaN\b/.test(txt), 'NaN found on /field-force');
 
     // Open & close Add Member/MR modal
@@ -40,11 +42,11 @@ export async function runFlow05() {
     stepLog(FLOW, '/field-force loaded durga m + Add modal opens/closes cleanly');
 
     // Navigate to durga m MR Analysis (/field-force/[id])
-    const durgaLink = page.locator('main a[href*="/field-force/"]').filter({ hasText: /durga|Analysis|View|Profile/i }).first();
+    const durgaLink = page.locator('main a[href*="/field-force/"]').filter({ hasText: new RegExp(`${FIXTURE.mrName}|Analysis|View|Profile`, 'i') }).first();
     if (await durgaLink.isVisible().catch(() => false)) {
       await durgaLink.click();
     } else {
-      const durgaRow = page.locator('tr, div').filter({ hasText: /durga/i }).last();
+      const durgaRow = page.locator('tr, div').filter({ hasText: FIXTURE_RE.mrName }).last();
       const anyLink = durgaRow.locator('a[href*="/field-force/"]').first();
       if (await anyLink.isVisible().catch(() => false)) {
         await anyLink.click();
@@ -55,7 +57,7 @@ export async function runFlow05() {
     await page.waitForURL((u) => /\/field-force\/[^/]+/.test(u.pathname), { timeout: 15000 });
     await waitForIdle(page, 1000);
     txt = await page.evaluate(() => document.body.innerText);
-    assert(/durga/i.test(txt), 'MR Analysis detail page did not load durga m');
+    assert(FIXTURE_RE.mrName.test(txt), 'MR Analysis detail page did not load durga m');
     assert(!/\bNaN\b/.test(txt), 'NaN found on /field-force/[id]');
     stepLog(FLOW, `Opened MR Analysis detail page -> ${page.url()}`);
 

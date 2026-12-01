@@ -231,7 +231,8 @@ export const invoiceService = {
       if (res && (res.id || res.data?.id)) {
         return mapApiInvoice(res.data || res);
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
     const inv = getMockInvoices().find((i) => i.id === id);
@@ -387,7 +388,8 @@ export const invoiceService = {
       if (res && (res.customerId || res.data?.customerId)) {
         return res.data || res;
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 

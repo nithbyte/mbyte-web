@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,8 @@ import { AtWorkBadge } from "@/components/ui/at-work-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
+import { EmptyState } from "@/components/ui/empty-state";
 import {
   Table,
   TableHeader,
@@ -109,7 +112,8 @@ export function MRDetailsView({ id }: { id: string }) {
   const { data: currentUser } = useCurrentUser();
   const { operatingDate, dateSelectionVersion } = useFilterStore();
   const canonicalRole = normalizeRole(currentUser?.role);
-  const { data, isLoading, refetch: refetchMRDetails } = useMRDetails(id);
+  const { data, isLoading, isError, error: mrDetailsError, refetch: refetchMRDetails } = useMRDetails(id);
+  const router = useRouter();
   const changeRoleMutation = useChangeRole();
   const resetPasswordMutation = useResetPassword();
 
@@ -171,8 +175,9 @@ export function MRDetailsView({ id }: { id: string }) {
       setPasswordModalError("Please enter a new password.");
       return;
     }
-    if (newPassword.length < 6) {
-      setPasswordModalError("Password must be at least 6 characters long.");
+    if (newPassword.length < 10) {
+      // Server enforces the full policy (character mix, no common words); this is a fast pre-check.
+      setPasswordModalError("Password must be at least 10 characters and mix upper/lowercase letters, numbers or symbols.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -385,9 +390,30 @@ export function MRDetailsView({ id }: { id: string }) {
     );
   }
 
+  if (isError && !data) {
+    return (
+      <ErrorState
+        title="Couldn't load this representative"
+        description={(mrDetailsError as Error | null)?.message}
+        onRetry={() => refetchMRDetails()}
+      />
+    );
+  }
+
+  if (!isLoading && !data) {
+    return (
+      <EmptyState
+        title="Representative not found"
+        description="This field representative does not exist or is no longer assigned to your organization."
+        actionLabel="Back to Field Force"
+        onAction={() => router.push("/field-force")}
+      />
+    );
+  }
+
   if (isLoading || !data) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" aria-busy="true" aria-label="Loading representative details">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-40 rounded-xl" />
         <Skeleton className="h-96 rounded-xl" />
@@ -1808,7 +1834,7 @@ export function MRDetailsView({ id }: { id: string }) {
                 type={showNewPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter at least 6 characters"
+                placeholder="At least 10 characters, mixing upper/lowercase, numbers or symbols"
                 className="h-10 w-full rounded-xl border border-slate-200 px-3 pr-20 text-xs text-slate-900 focus:border-[#FF6B00] focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 font-mono"
               />
               <div className="absolute right-2 top-2 flex items-center gap-1">

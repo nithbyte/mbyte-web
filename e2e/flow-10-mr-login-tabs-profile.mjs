@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -58,7 +60,7 @@ export async function runFlow10() {
       await profileTrigger.click();
       await waitForIdle(page, 800);
       const profTxt = await page.evaluate(() => document.body.innerText);
-      assert(/durga/i.test(profTxt), 'MR Profile screen missing durga');
+      assert(FIXTURE_RE.mrName.test(profTxt), 'MR Profile screen missing durga');
       assert(!/\bNaN\b/.test(profTxt), 'NaN found on MR Profile screen');
       stepLog(FLOW, 'MR Profile screen verified cleanly');
     }

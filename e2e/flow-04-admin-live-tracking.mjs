@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -29,7 +31,7 @@ export async function runFlow04() {
 
     // 1. Verify SSE LIVE STREAM badge + Leaflet map container
     await page.waitForSelector('.leaflet-container', { timeout: 15000 });
-    const mapInfo = await page.evaluate(() => {
+    const mapInfo = await page.evaluate((mrName) => {
       const container = document.querySelector('.leaflet-container');
       const rect = container.getBoundingClientRect();
       const text = document.body.innerText;
@@ -37,9 +39,9 @@ export async function runFlow04() {
         width: Math.round(rect.width),
         height: Math.round(rect.height),
         hasLiveBadge: /LIVE STREAM|LIVE/i.test(text),
-        hasDurga: /durga/i.test(text),
+        hasDurga: text.toLowerCase().includes(mrName.toLowerCase()),
       };
-    });
+    }, FIXTURE.mrName);
     assert(mapInfo.width > 300 && mapInfo.height > 250, `Leaflet map too small: ${mapInfo.width}x${mapInfo.height}`);
     assert(mapInfo.hasLiveBadge, 'LIVE STREAM indicator not visible on /live-tracking');
     assert(mapInfo.hasDurga, 'MR durga m not listed in Live Tracking roster');
@@ -56,7 +58,7 @@ export async function runFlow04() {
     stepLog(FLOW, 'Map layer switcher (Street / Satellite / Clean) verified');
 
     // 3. Locate durga m toggle switch and record original state
-    const durgaRow = page.locator('div, li, tr').filter({ hasText: /durga/i }).filter({ has: page.locator('button[role="switch"]') }).last();
+    const durgaRow = page.locator('div, li, tr').filter({ hasText: FIXTURE_RE.mrName }).filter({ has: page.locator('button[role="switch"]') }).last();
     const toggleBtn = durgaRow.locator('button[role="switch"]').first();
     assert(await toggleBtn.isVisible(), 'Per-MR Live Tracking switch for durga m not found');
     const initialChecked = (await toggleBtn.getAttribute('aria-checked')) === 'true';
@@ -72,7 +74,7 @@ export async function runFlow04() {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.leaflet-container', { timeout: 15000 });
     await waitForIdle(page, 1200);
-    const durgaRowAfter = page.locator('div, li, tr').filter({ hasText: /durga/i }).filter({ has: page.locator('button[role="switch"]') }).last();
+    const durgaRowAfter = page.locator('div, li, tr').filter({ hasText: FIXTURE_RE.mrName }).filter({ has: page.locator('button[role="switch"]') }).last();
     const toggleAfter = durgaRowAfter.locator('button[role="switch"]').first();
     assert((await toggleAfter.getAttribute('aria-checked')) === 'true', 'Toggle ON state did not persist across reload');
     stepLog(FLOW, `Per-MR toggle ON persisted across reload (initial=${initialChecked})`);

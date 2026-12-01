@@ -114,7 +114,8 @@ export const notificationService = {
     try {
       const raw = await apiClient.post<any>("/notifications/read-all");
       return { success: true, count: raw?.count || 0 };
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       (mockNotifications as any[]).forEach((n) => {
         n.isRead = true;
       });

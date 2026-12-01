@@ -16,14 +16,19 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
   const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+  // The saved theme is applied before first paint by THEME_INIT_SCRIPT (root layout). Wait until it is
+  // read back here before touching <html>, otherwise every load flashes the default "light" theme.
+  const [hasLoadedTheme, setHasLoadedTheme] = useState(false);
 
   useEffect(() => {
     // Read stored theme from localStorage
     const savedTheme = (localStorage.getItem("mbyte-theme") as Theme) || "light";
     setThemeState(savedTheme);
+    setHasLoadedTheme(true);
   }, []);
 
   useEffect(() => {
+    if (!hasLoadedTheme) return;
     const root = document.documentElement;
 
     const applyTheme = (t: Theme) => {
@@ -55,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       mediaQuery.addEventListener("change", handler);
       return () => mediaQuery.removeEventListener("change", handler);
     }
-  }, [theme]);
+  }, [theme, hasLoadedTheme]);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);

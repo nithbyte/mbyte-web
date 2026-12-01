@@ -18,6 +18,12 @@ FROM dependencies AS builder
 COPY next.config.ts tsconfig*.json eslint.config.mjs ./
 COPY public ./public
 COPY src ./src
+# NEXT_PUBLIC_* values are inlined into the client bundle at build time, so they must be passed as
+# build args (docker compose build.args). Runtime env vars are too late for the browser bundle.
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_ROOT_DOMAIN
+ARG NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \n    NEXT_PUBLIC_ROOT_DOMAIN=$NEXT_PUBLIC_ROOT_DOMAIN \n    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 

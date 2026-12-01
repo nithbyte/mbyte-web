@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -40,7 +42,7 @@ export async function runFlow09() {
     await page.goto(`${URLS.ADMIN}/campaigns`, { waitUntil: 'domcontentloaded' });
     await waitForIdle(page, 900);
     txt = await page.evaluate(() => document.body.innerText);
-    assert(/Heart day/i.test(txt), 'Active campaign "Heart day" not visible on /campaigns');
+    assert(FIXTURE_RE.campaign.test(txt), 'Active campaign "Heart day" not visible on /campaigns');
     assert(!/\bNaN\b/.test(txt), 'NaN found on /campaigns');
 
     // Open View Details modal on Heart day
@@ -49,7 +51,7 @@ export async function runFlow09() {
       await viewDetailsBtn.click();
       await waitForIdle(page, 600);
       const detailTxt = await page.evaluate(() => document.body.innerText);
-      assert(/Heart day|Enroll|Participant/i.test(detailTxt), 'Campaign details modal missing expected content');
+      assert(new RegExp(`${FIXTURE.campaign}|Enroll|Participant`, 'i').test(detailTxt), 'Campaign details modal missing expected content');
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close")').first();
       if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();

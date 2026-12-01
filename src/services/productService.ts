@@ -260,7 +260,8 @@ export const productService = {
           presenceSummary: calculatePresenceSummary(p.id),
         };
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 
@@ -469,7 +470,8 @@ export const productService = {
           auditedAt: audit.checkedAt || audit.createdAt,
         }));
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
     }
 

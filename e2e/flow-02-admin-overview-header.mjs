@@ -1,4 +1,6 @@
 import {
+  FIXTURE,
+  FIXTURE_RE,
   URLS,
   CREDS,
   launchBrowser,
@@ -21,8 +23,8 @@ export async function runFlow02() {
     // 1. Login as Company Admin
     await loginAdminWeb(page, CREDS.ADMIN);
     const bodyText = await page.evaluate(() => document.body.innerText);
-    assert(/koveldesigns/i.test(bodyText), 'Company badge koveldesigns not found in header/page');
-    assert(/mathu/i.test(bodyText), 'Admin user mathu not found in header');
+    assert(FIXTURE_RE.company.test(bodyText), 'Company badge koveldesigns not found in header/page');
+    assert(FIXTURE_RE.adminName.test(bodyText), 'Admin user mathu not found in header');
     assert(!/\bNaN\b/.test(bodyText), 'Found NaN in overview page text');
     stepLog(FLOW, `Logged in as Admin (mathu@koveldesigns.com) -> ${page.url()}`);
 
@@ -117,11 +119,11 @@ export async function runFlow02() {
     const searchInput = page.locator('header input[placeholder*="Search" i]').first();
     assert(await searchInput.isVisible(), 'Header global search input not visible');
     await searchInput.click();
-    await searchInput.fill('durga');
+    await searchInput.fill(FIXTURE.mrName);
     await waitForIdle(page, 700);
     const searchDropdownText = await page.evaluate(() => document.body.innerText);
-    assert(/durga/i.test(searchDropdownText), 'Global search did not show durga');
-    const resultBtn = page.locator('header button:has-text("durga"), [role="listbox"] button:has-text("durga"), a:has-text("durga")').first();
+    assert(FIXTURE_RE.mrName.test(searchDropdownText), 'Global search did not show durga');
+    const resultBtn = page.locator(`header button:has-text("${FIXTURE.mrName}"), [role="listbox"] button:has-text("${FIXTURE.mrName}"), a:has-text("${FIXTURE.mrName}")`).first();
     if (await resultBtn.isVisible().catch(() => false)) {
       await resultBtn.click();
       await waitForIdle(page, 800);

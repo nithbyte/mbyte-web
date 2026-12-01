@@ -131,7 +131,8 @@ export const targetService = {
       if (raw && raw.id) {
         return mapTargetItem(raw);
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // Fallback
     }
 

@@ -262,7 +262,12 @@ export const fieldForceService = {
           const missed = repVisitsToday.filter((v) => v.status === "MISSED").length;
           const complianceRate = planned > 0 ? Math.round((completed / planned) * 100) : 0;
 
-          const tgt = targetsList.find((t: any) => t.mrId === mr.id);
+          const now = new Date();
+          const mrTargets = targetsList.filter((t: any) => t.mrId === mr.id);
+          // Prefer the current month's target; older months must not be reported as "this month".
+          const tgt =
+            mrTargets.find((t: any) => Number(t.year) === now.getFullYear() && Number(t.month) === now.getMonth() + 1) ||
+            (mrTargets.some((t: any) => t.year != null && t.month != null) ? undefined : mrTargets[0]);
           const monthlyTarget = tgt?.targetAmount ? Number(tgt.targetAmount) : 0;
           const monthlyAchieved = tgt?.achievedAmount ? Number(tgt.achievedAmount) : 0;
           const achievementRate = monthlyTarget > 0 ? Math.round((monthlyAchieved / monthlyTarget) * 100) : 0;
@@ -339,6 +344,7 @@ export const fieldForceService = {
             },
             monthlyTarget,
             monthlyAchieved,
+            visitTarget: tgt?.visitTarget ? Number(tgt.visitTarget) : 0,
             achievementRate,
             performanceStatus,
             ordersCount: mrOrders.length,
@@ -530,13 +536,14 @@ export const fieldForceService = {
         presenceService.getPresenceAudits({ mrId: id }).catch(() => []),
       ]);
 
-      const targetAmount = mr.monthlyTarget || 450000;
+      // No target configured => show 0 instead of an invented figure.
+      const targetAmount = mr.monthlyTarget || 0;
       const achievedAmount = mr.monthlyAchieved || 0;
-      const achievementRate = Math.round((achievedAmount / targetAmount) * 100);
+      const achievementRate = targetAmount > 0 ? Math.round((achievedAmount / targetAmount) * 100) : 0;
       const shortfall = Math.max(0, targetAmount - achievedAmount);
-      const visitTarget = 220;
+      const visitTarget = mr.visitTarget || 0;
       const visitAchieved = visits.filter((v) => v.status === "COMPLETED").length;
-      const visitAchievementRate = Math.round((visitAchieved / visitTarget) * 100);
+      const visitAchievementRate = visitTarget > 0 ? Math.round((visitAchieved / visitTarget) * 100) : 0;
       const dailyCallGoal = 10;
 
       let productsPromotedCount = 0;
@@ -573,8 +580,8 @@ export const fieldForceService = {
         orders,
         collections,
         target: {
-          year: 2026,
-          month: 10,
+          year: new Date().getFullYear(),
+          month: new Date().getMonth() + 1,
           targetAmount,
           achievedAmount,
           achievementRate,
@@ -599,7 +606,8 @@ export const fieldForceService = {
           promotedProducts,
         },
       };
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // Fallback
     }
 
@@ -742,7 +750,8 @@ export const fieldForceService = {
           name: `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.email,
         }));
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // Fallback
     }
 
@@ -782,7 +791,8 @@ export const fieldForceService = {
           status: "ACTIVE",
         };
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // Fallback
     }
 
@@ -883,6 +893,7 @@ export const fieldForceService = {
       const res = await apiClient.put<any>(`/mrs/${mrId}`, payload);
       return res;
     } catch (err: any) {
+      if (!isMockFallbackAllowed()) throw err;
       console.warn("Backend MR territory update failed, updating mock data:", err);
       const targetMockMR = mockMRs.find((m) => m.id === mrId);
       if (targetMockMR) {
@@ -902,6 +913,7 @@ export const fieldForceService = {
       const items = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
       return items;
     } catch (err: any) {
+      if (!isMockFallbackAllowed()) throw err;
       console.warn("getMRTerritories API failed, returning mock:", err);
       const mr = mockMRs.find((m) => m.id === mrId);
       const t = mockTerritories.find((terr) => terr.id === mr?.territoryId);

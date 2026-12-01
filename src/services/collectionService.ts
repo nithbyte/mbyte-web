@@ -179,7 +179,8 @@ export const collectionService = {
       if (raw && raw.id) {
         return mapApiCollection(raw);
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // Fallback
     }
     const item = mockCollections.find((c) => c.id === id);
@@ -338,6 +339,7 @@ export const collectionService = {
       const res = await apiClient.patch<any>(`/collections/${id}/reconcile`, { status });
       if (res && res.id) return mapApiCollection(res);
     } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       console.warn("Real collection reconcile failed, using mock:", err);
     }
     const col = mockCollections.find((c) => c.id === id);

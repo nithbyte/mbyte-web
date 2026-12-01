@@ -11,10 +11,34 @@ export const URLS = {
   MOBILE: process.env.MOBILE_URL || 'http://localhost:8081',
 };
 
+// Test accounts and seed data the flows assert on. Defaults match the original "kovel" fixture
+// tenant; override with E2E_* env vars to run the suite against another seeded tenant.
+const E2E_PASSWORD = process.env.E2E_PASSWORD || 'Password123!';
 export const CREDS = {
-  SUPER_ADMIN: { email: 'superadmin@mbyte.app', password: 'Password123!' },
-  ADMIN: { email: 'mathu@koveldesigns.com', password: 'Password123!' },
-  MR: { email: 'durga@koveldesigns.com', password: 'Password123!' },
+  SUPER_ADMIN: {
+    email: process.env.E2E_SUPERADMIN_EMAIL || 'superadmin@mbyte.app',
+    password: process.env.E2E_SUPERADMIN_PASSWORD || E2E_PASSWORD,
+  },
+  ADMIN: { email: process.env.E2E_ADMIN_EMAIL || 'mathu@koveldesigns.com', password: E2E_PASSWORD },
+  MR: { email: process.env.E2E_MR_EMAIL || 'durga@koveldesigns.com', password: E2E_PASSWORD },
+};
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const FIXTURE = {
+  /** Text identifying the tenant company (companies list, header badge). */
+  company: process.env.E2E_COMPANY || 'koveldesigns',
+  /** Name fragment of the company admin shown in the header. */
+  adminName: process.env.E2E_ADMIN_NAME || 'mathu',
+  /** Name fragment of the MR used for search, roster and tracking checks. */
+  mrName: process.env.E2E_MR_NAME || 'durga',
+  /** Title of an active campaign seeded for the tenant. */
+  campaign: process.env.E2E_CAMPAIGN || 'Heart day',
+};
+export const FIXTURE_RE = {
+  company: new RegExp(escapeRe(FIXTURE.company), 'i'),
+  adminName: new RegExp(escapeRe(FIXTURE.adminName), 'i'),
+  mrName: new RegExp(escapeRe(FIXTURE.mrName), 'i'),
+  campaign: new RegExp(escapeRe(FIXTURE.campaign), 'i'),
 };
 
 export function findChromiumExecutable() {

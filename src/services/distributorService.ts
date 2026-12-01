@@ -296,7 +296,8 @@ export const distributorService = {
           });
         });
       }
-    } catch {
+    } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       // fallback
       const orders = mockOrders.filter((o) => o.distributorId === id);
       orders.forEach((o) => {
@@ -350,6 +351,7 @@ export const distributorService = {
         return res;
       }
     } catch (err) {
+      if (!isMockFallbackAllowed()) throw err;
       console.warn("Real POST /product-presence failed, using mock fallback:", err);
     }
 

@@ -277,8 +277,8 @@ export default function LoginPage() {
           <div className="rounded-2xl sm:rounded-3xl border border-white/70 dark:border-white/10 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl p-5 sm:p-6 shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-all">
             {/* Error Message */}
             {errorMsg && (
-              <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 p-2.5 text-xs text-rose-700 dark:text-rose-300 animate-fadeIn">
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+              <div role="alert" className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 p-2.5 text-xs text-rose-700 dark:text-rose-300 animate-fadeIn">
+                <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
                 <div className="flex-1 font-medium">{errorMsg}</div>
               </div>
             )}
@@ -332,7 +332,7 @@ export default function LoginPage() {
               </div>
             ) : (
               /* Standard Credentials Form */
-              <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3 sm:space-y-3.5">
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5">
                 {/* 1. Email Field */}
                 <div className="space-y-1">
                   <label
@@ -342,11 +342,12 @@ export default function LoginPage() {
                     Email address
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+                    <Mail aria-hidden="true" className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
                     <input
                       id="login-email"
                       type="email"
-                      autoComplete="off"
+                      autoComplete="username"
+                      aria-invalid={Boolean(errorMsg)}
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -377,11 +378,12 @@ export default function LoginPage() {
                     </a>
                   </div>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+                    <Lock aria-hidden="true" className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
                     <input
                       id="login-password"
                       type={showPassword ? "text" : "password"}
-                      autoComplete="new-password"
+                      autoComplete="current-password"
+                      aria-invalid={Boolean(errorMsg)}
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
@@ -391,7 +393,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none cursor-pointer"
+                      className="absolute right-3 top-2 rounded-md p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] cursor-pointer"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (

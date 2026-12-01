@@ -32,6 +32,7 @@ import { Badge } from "@/components/ui/badge";
 import { AtWorkBadge } from "@/components/ui/at-work-badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import {
   Table,
   TableHeader,
@@ -50,7 +51,7 @@ export function DashboardOverview() {
   const queryClient = useQueryClient();
   const { data: currentUser } = useCurrentUser();
   const { selectedTerritoryId, operatingDate } = useFilterStore();
-  const { data, isLoading, isFetching } = useDashboardData(selectedTerritoryId, operatingDate);
+  const { data, isLoading, isFetching, isError, error: dashboardError, refetch: refetchDashboard } = useDashboardData(selectedTerritoryId, operatingDate);
 
   const tenantName =
     currentUser?.role === "SUPER_ADMIN"
@@ -124,9 +125,19 @@ export function DashboardOverview() {
     queryClient.invalidateQueries({ queryKey: ["dashboard"] });
   };
 
+  if (isError && !data) {
+    return (
+      <ErrorState
+        title="Couldn't load the command center"
+        description={(dashboardError as Error | null)?.message}
+        onRetry={() => refetchDashboard()}
+      />
+    );
+  }
+
   if (isLoading || !data) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-32 w-full rounded-xl" />
