@@ -152,7 +152,9 @@ export default function PrivacyPolicyPage() {
                 <strong className="text-foreground">Access, correction and deletion:</strong> you can ask to see,
                 correct or delete your personal data, or withdraw consent. Use{" "}
                 <em>Profile → Request account deletion</em> in the app, or contact your company administrator or us at
-                the email below.
+                the email below. When a deletion request is completed, your login is closed and your name, email and
+                phone number are anonymised. Business records you created, such as visits, orders and collections,
+                are kept for your company and shown as &quot;Deleted User&quot;.
               </li>
               <li>
                 <strong className="text-foreground">Complaints:</strong> you can contact our Grievance Officer below,
