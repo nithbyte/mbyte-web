@@ -131,6 +131,10 @@ export function NotificationDropdown({
         (notif.entityType || "").toUpperCase() === "LEAVE_REQUEST" ||
         titleLower.includes("leave");
       router.push(isLeave ? "/attendance?tab=leaves" : "/attendance");
+    } else if ((notif.entityType || "").toUpperCase() === "MEDICAL_REPRESENTATIVE") {
+      router.push("/live-tracking"); // GPS off / no location alerts
+    } else if ((notif.entityType || "").toUpperCase() === "USER") {
+      router.push("/field-force"); // MR signed in on another device
     }
   };
 
