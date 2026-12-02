@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -468,6 +469,15 @@ export default function LoginPage() {
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-500" />
             <span>Enterprise Pharmaceutical Field Intelligence</span>
           </div>
+          <nav aria-label="Legal" className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <Link href="/privacy" className="hover:text-[#FF6B00] hover:underline underline-offset-2 transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-slate-300 dark:text-slate-700">•</span>
+            <Link href="/terms" className="hover:text-[#FF6B00] hover:underline underline-offset-2 transition-colors">
+              Terms of Use
+            </Link>
+          </nav>
         </div>
       </footer>
     </div>
