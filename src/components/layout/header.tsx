@@ -30,7 +30,8 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { NotificationDropdown } from "./notification-dropdown";
 import { GlobalSearch } from "./global-search";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, KeyRound } from "lucide-react";
+import { ChangePasswordModal } from "@/features/account/ChangePasswordModal";
 import { getLocalTodayDate, getLocalYesterdayDate, isValidIsoDate, cn } from "@/lib/utils";
 import { buildRootLoginUrl, getTenantSubdomain } from "@/lib/subdomain";
 
@@ -48,6 +49,7 @@ export function Header() {
   const { data: unreadNotificationsCount = 0 } = useUnreadNotificationsCount();
   const logoutMutation = useLogout();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const notificationButtonRef = useRef<HTMLButtonElement>(null);
   const lastSyncedUrlDateRef = useRef<string | null>(null);
@@ -466,6 +468,18 @@ export function Header() {
               <span>Sign Out of Portal</span>
             </button>
 
+            <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsProfileModalOpen(false);
+                setIsPasswordModalOpen(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              <KeyRound className="h-4 w-4" />
+              <span>Change Password</span>
+            </button>
             <button
               type="button"
               onClick={() => setIsProfileModalOpen(false)}
@@ -473,9 +487,13 @@ export function Header() {
             >
               Close
             </button>
+            </div>
           </div>
         </div>
       </Modal>
+      {isPasswordModalOpen ? (
+        <ChangePasswordModal isOpen onClose={() => setIsPasswordModalOpen(false)} />
+      ) : null}
     </>
   );
 }
