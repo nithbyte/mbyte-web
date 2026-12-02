@@ -143,7 +143,7 @@ function getMockInvoices(): Invoice[] {
         totalAmount: Number(o.totalAmount || 0),
       },
       customerId: o.pharmacyId || `phm_${idx}`,
-      customerName: o.pharmacyName || "Apollo Pharmacy",
+      customerName: o.pharmacyName || "—",
       customerType: "PHARMACY",
       distributorId: o.distributorId,
       distributorName: o.distributorName,

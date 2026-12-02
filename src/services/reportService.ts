@@ -98,10 +98,10 @@ export const reportService = {
           date: v.plannedDate || (v as any).scheduledDate || "2026-10-09",
           time: (v as any).scheduledStartTime || "09:00 AM",
           mrName: v.mrName || "Field Representative",
-          mrEmployeeCode: (v as any).employeeCode || "EMP-MR-001",
+          mrEmployeeCode: (v as any).employeeCode || "—",
           customerName: v.customerName,
           customerType: v.customerType,
-          territoryName: (v as any).territoryName || "Chennai Central",
+          territoryName: (v as any).territoryName || "—",
           status: v.status,
           verificationStatus: v.verificationStatus,
           distanceMeters: v.distanceMeters,
@@ -189,7 +189,7 @@ export const reportService = {
         mrEmployeeCode: v.employeeCode || "NP-MR-101",
         customerName: v.customerName,
         customerType: v.customerType,
-        territoryName: v.territoryName || "Madurai North",
+        territoryName: v.territoryName || "—",
         status: v.status,
         verificationStatus: v.verificationStatus,
         distanceMeters: v.distanceMeters ?? v.distanceFromRegisteredMeters,
@@ -245,7 +245,7 @@ export const reportService = {
           ordersBookedCount: m.sales?.ordersCount || 0,
           ordersBookedValue: Math.round(m.sales?.totalSalesAmount || 0),
           collectionsRealizedValue: Math.round(m.collections?.totalCollectedAmount || 0),
-          monthlyTargetAmount: Number(m.target?.salesTarget || 450000),
+          monthlyTargetAmount: Number(m.target?.salesTarget || 0),
           monthlyAchievedAmount: Number(m.target?.salesAchieved || m.sales?.totalSalesAmount || 0),
           targetAchievementPercent: Math.round(m.target?.salesAchievementRate || 0),
         }));
@@ -333,7 +333,7 @@ export const reportService = {
       }
       const collectionsRealizedValue = Math.round(mrCols.reduce((sum, c) => sum + c.amount, 0));
 
-      const monthlyTargetAmount = target?.targetAmount || mr.monthlyTargetAmount || 450000;
+      const monthlyTargetAmount = target?.targetAmount || mr.monthlyTargetAmount || 0;
       const monthlyAchievedAmount = target?.achievedAmount || ordersBookedValue || 185000;
       const targetAchievementPercent =
         monthlyTargetAmount > 0
@@ -344,7 +344,7 @@ export const reportService = {
         mrId: mr.id,
         mrName: mrFullName,
         employeeCode: mr.employeeCode || "NP-MR-101",
-        territoryName: territory?.name || "Madurai North",
+        territoryName: territory?.name || "—",
         dailyCallGoal: mr.dailyCallGoal || 10,
         todayCompletedVisits: target?.todayCompletedVisits || completedCalls || 4,
         plannedCalls,
@@ -406,7 +406,7 @@ export const reportService = {
           productSku: a.product?.sku || a.productSku || "SKU",
           categoryName: a.product?.category?.name || "Therapeutics",
           pharmacyName: a.customer?.name || a.pharmacyName || "Pharmacy",
-          territoryName: a.customer?.territory?.name || a.territoryName || "Chennai Central",
+          territoryName: a.customer?.territory?.name || a.territoryName || "—",
           auditedByMrName: a.mr?.user ? `${a.mr.user.firstName} ${a.mr.user.lastName}` : a.mrName || "Medical Representative",
           status: a.status,
           quantity: a.quantity ?? 0,
@@ -493,11 +493,11 @@ export const reportService = {
         productSku: a.productSku || prod?.sku || "NP-SKU",
         categoryName: cat?.name || "Therapeutics",
         pharmacyName: a.pharmacyName,
-        territoryName: a.territoryName || "Madurai North",
+        territoryName: a.territoryName || "—",
         auditedByMrName: a.auditedByMrName || a.mrName || "Field Representative",
         status: a.status,
         quantity: a.currentQuantity ?? a.quantity ?? 0,
-        auditedAt: a.checkedAt || a.auditedAt || "2026-10-08",
+        auditedAt: a.checkedAt || a.auditedAt || "",
       };
     });
 
@@ -569,7 +569,7 @@ export const reportService = {
             o.territoryName ||
             "Assigned Territory",
           mrName: o.mr?.user ? `${o.mr.user.firstName} ${o.mr.user.lastName}` : o.mrName || "Medical Representative",
-          mrEmployeeCode: o.mr?.employeeCode || o.mrEmployeeCode || "EMP-MR-001",
+          mrEmployeeCode: o.mr?.employeeCode || o.mrEmployeeCode || "—",
           distributorName: o.distributor?.name || o.distributorName || "Direct / Stockist",
           status: o.status,
           itemsCount: o.items?.length || 1,
@@ -648,7 +648,7 @@ export const reportService = {
         orderDate: o.orderDate,
         customerName: o.pharmacyName,
         customerAddress: o.customerAddress || "Commercial Road, Madurai",
-        territoryName: o.territoryName || "Madurai North",
+        territoryName: o.territoryName || "—",
         mrName: o.mrName || "Field Representative",
         mrEmployeeCode: o.mrEmployeeCode || "NP-MR-101",
         distributorName: o.distributorName || "Sri Ram Pharma Distributors",
@@ -729,7 +729,7 @@ export const reportService = {
             c.territoryName ||
             "Assigned Territory",
           mrName: c.mr?.name || (c.mr?.user ? `${c.mr.user.firstName} ${c.mr.user.lastName}` : "Medical Representative"),
-          mrEmployeeCode: c.mr?.employeeCode || "EMP-MR-001",
+          mrEmployeeCode: c.mr?.employeeCode || "—",
           paymentMode: c.paymentMode,
           referenceNumber: c.referenceNumber || "DIRECT_RECEIPT",
           amount: Number(c.amount || 0),
@@ -814,7 +814,7 @@ export const reportService = {
         receiptNumber: c.receiptNumber,
         paymentDate: c.paymentDate,
         customerName: c.pharmacyName,
-        territoryName: c.territoryName || "Madurai North",
+        territoryName: c.territoryName || "—",
         mrName: c.mrName || "Field Representative",
         mrEmployeeCode: c.mrEmployeeCode || "NP-MR-101",
         paymentMode: c.paymentMode,
@@ -898,8 +898,8 @@ export const reportService = {
             id: t.id,
             mrId: t.mrId,
             mrName: t.mr?.name || "Medical Representative",
-            employeeCode: t.mr?.employeeCode || "EMP-MR-001",
-            territoryName: t.territory?.name || "Chennai Central",
+            employeeCode: t.mr?.employeeCode || "—",
+            territoryName: t.territory?.name || "—",
             monthYear: "October 2026",
             targetAmount: Number(t.targetAmount || 0),
             achievedAmount: Number(t.achievedAmount || 0),
@@ -964,8 +964,8 @@ export const reportService = {
 
       const valPct =
         t.targetAmount > 0 ? Math.round((t.achievedAmount / t.targetAmount) * 100) : 0;
-      const visitTgt = t.visitTarget || 220;
-      const visitAch = t.visitAchieved || 85;
+      const visitTgt = t.visitTarget || 0;
+      const visitAch = t.visitAchieved || 0;
       const visitPct = visitTgt > 0 ? Math.round((visitAch / visitTgt) * 100) : 0;
 
       let status: "EXCEEDED" | "ON_TRACK" | "AT_RISK" | "BEHIND" = "ON_TRACK";
@@ -979,7 +979,7 @@ export const reportService = {
         mrId: t.mrId,
         mrName: mrFullName,
         employeeCode: mr?.employeeCode || "NP-MR-101",
-        territoryName: territory?.name || "Madurai North",
+        territoryName: territory?.name || "—",
         monthYear: "October 2026",
         targetAmount: t.targetAmount,
         achievedAmount: t.achievedAmount,

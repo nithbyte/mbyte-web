@@ -180,32 +180,18 @@ export const targetService = {
       console.warn("Failed to fetch achievement summary from API, falling back to mock:", err);
     }
 
+    // No data: an empty summary, never invented figures.
     return {
       year,
       month,
-      totalTargetAmount: 450000,
-      totalAchievedAmount: 182500,
-      overallSalesPercent: 40.56,
-      totalVisitTarget: 200,
-      totalVisitAchieved: 84,
-      overallVisitPercent: 42,
-      targetCount: 1,
-      targets: [
-        {
-          id: "mock_target_01",
-          mrId: "mr_mdu_01",
-          mrName: "Karthik Raman",
-          employeeCode: "EMP-MR-001",
-          territoryName: "Chennai Central",
-          productName: null,
-          targetAmount: 450000,
-          achievedAmount: 182500,
-          salesAchievementPercent: 40.56,
-          visitTarget: 200,
-          visitAchieved: 84,
-          visitAchievementPercent: 42,
-        },
-      ],
+      totalTargetAmount: 0,
+      totalAchievedAmount: 0,
+      overallSalesPercent: 0,
+      totalVisitTarget: 0,
+      totalVisitAchieved: 0,
+      overallVisitPercent: 0,
+      targetCount: 0,
+      targets: [],
     };
   },
 

@@ -243,7 +243,7 @@ export const collectionService = {
       list = list.filter((c) => c.territoryId === params.territoryId);
     }
 
-    const todayDate = "2026-10-08";
+    const todayDate = new Date().toISOString().slice(0, 10);
     const currentMonthPrefix = "2026-10";
 
     const todayCollections = list.filter((c) => c.paymentDate === todayDate);

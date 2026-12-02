@@ -47,7 +47,7 @@ const FEATURE_ROUTE_MAPPING: Array<{ prefix: string; featureKey: keyof AppFeatur
   { prefix: "/doctors", featureKey: "doctorManagement", label: "Doctor Management" },
   { prefix: "/purchasing-doctors", featureKey: "doctorManagement", label: "Doctor Management" },
   { prefix: "/pharmacies", featureKey: "chemistManagement", label: "Chemist & Pharmacy Master" },
-  { prefix: "/live-tracking", featureKey: "geomapping", label: "Live MR Tracking & Geomapping" },
+  { prefix: "/live-tracking", featureKey: "liveTracking", label: "Live Location Tracking" },
   { prefix: "/orders", featureKey: "orderBooking", label: "Commercial Order Taking" },
   { prefix: "/commercial", featureKey: "orderBooking", label: "Commercial Order Taking" },
   { prefix: "/collections", featureKey: "collections", label: "Payment Collections & Credit" },
@@ -58,7 +58,10 @@ const FEATURE_ROUTE_MAPPING: Array<{ prefix: string; featureKey: keyof AppFeatur
   { prefix: "/samples", featureKey: "sampleTracking", label: "Drug Samples & Promo Tracking" },
   { prefix: "/chat", featureKey: "chatAndCalling", label: "In-App Audio Calling & Team Chat" },
   { prefix: "/expenses", featureKey: "expenseManagement", label: "Field Expense Claims (TA/DA)" },
-  { prefix: "/attendance", featureKey: "leaveManagement", label: "Attendance & Leave Requests" },
+  { prefix: "/campaigns", featureKey: "campaigns", label: "Campaigns" },
+  { prefix: "/training", featureKey: "training", label: "Training & Quizzes" },
+  { prefix: "/surveys", featureKey: "surveys", label: "Surveys & Feedback" },
+  { prefix: "/reports", featureKey: "reports", label: "Reports & Analytics" },
 ];
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {

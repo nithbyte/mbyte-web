@@ -177,3 +177,15 @@ export function useResetPassword() {
     },
   });
 }
+
+export function useUpdateMonthlyTarget(mrId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (amount: number) => fieldForceService.updateMonthlyTarget(mrId, amount),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["mr-details", mrId] });
+      queryClient.invalidateQueries({ queryKey: ["mr-list"] });
+      queryClient.invalidateQueries({ queryKey: ["field-force"] });
+    },
+  });
+}

@@ -87,7 +87,7 @@ function mapApiVisit(v: any): Visit {
     employeeCode: v.mr?.employeeCode || v.employeeCode,
     mrPhone: v.mr?.phone || v.mrPhone,
     territoryId: v.territoryId || v.customer?.territoryId || v.mr?.territoryId || "",
-    territoryName: v.territoryName || v.mr?.territoryName || "Central Territory",
+    territoryName: v.territoryName || v.mr?.territoryName || "—",
     customerId: v.customer?.id || v.doctorId || v.pharmacyId || v.distributorId || v.customerId,
     customerName,
     customerType: v.customerType || "DOCTOR",

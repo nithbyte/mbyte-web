@@ -168,7 +168,7 @@ export const fieldForceService = {
 
     const summaries: MRPerformanceSummary[] = mrs.map((mr) => {
       const mrVisits = rawVisits.filter(
-        (v) => v.mrId === mr.id && (v.scheduledDate === "2026-10-08" || v.plannedDate === "2026-10-08")
+        (v) => v.mrId === mr.id && (v.scheduledDate === new Date().toISOString().slice(0, 10) || v.plannedDate === new Date().toISOString().slice(0, 10))
       );
       const callsPlanned = mrVisits.length;
       const callsCompleted = mrVisits.filter((v) => v.status === "COMPLETED").length;
@@ -268,7 +268,8 @@ export const fieldForceService = {
           const tgt =
             mrTargets.find((t: any) => Number(t.year) === now.getFullYear() && Number(t.month) === now.getMonth() + 1) ||
             (mrTargets.some((t: any) => t.year != null && t.month != null) ? undefined : mrTargets[0]);
-          const monthlyTarget = tgt?.targetAmount ? Number(tgt.targetAmount) : 0;
+          // A target set for this month overrides the MR's fixed monthly target (admin-set, default 50,000).
+          const monthlyTarget = Number(tgt?.targetAmount) > 0 ? Number(tgt.targetAmount) : Number(mr.monthlyTargetAmount) || 0;
           const monthlyAchieved = tgt?.achievedAmount ? Number(tgt.achievedAmount) : 0;
           const achievementRate = monthlyTarget > 0 ? Math.round((monthlyAchieved / monthlyTarget) * 100) : 0;
 
@@ -311,7 +312,7 @@ export const fieldForceService = {
             id: mr.id,
             userId: mr.userId || mr.user?.id,
             role: canonicalUserRole,
-            employeeId: mr.employeeCode || "EMP-MR-001",
+            employeeId: mr.employeeCode || "—",
             name: mrName,
             email: mr.user?.email || "",
             phone: mr.user?.phone || "",
@@ -420,7 +421,7 @@ export const fieldForceService = {
         : mr.employeeCode || mr.id;
 
       const repVisitsToday = rawVisits.filter(
-        (v) => v.mrId === mr.id && (v.scheduledDate === "2026-10-08" || v.plannedDate === "2026-10-08")
+        (v) => v.mrId === mr.id && (v.scheduledDate === new Date().toISOString().slice(0, 10) || v.plannedDate === new Date().toISOString().slice(0, 10))
       );
       const planned = repVisitsToday.length;
       const completed = repVisitsToday.filter((v) => v.status === "COMPLETED").length;
@@ -429,7 +430,7 @@ export const fieldForceService = {
       const complianceRate = planned > 0 ? Math.round((completed / planned) * 100) : 0;
 
       const tgt = rawTargets.find((t) => t.mrId === mr.id);
-      const monthlyTarget = Number(tgt?.targetAmount) || 450000;
+      const monthlyTarget = Number(tgt?.targetAmount) || 0;
       const monthlyAchieved = Number(tgt?.achievedAmount) || 0;
       const achievementRate = Math.round((monthlyAchieved / monthlyTarget) * 100);
 
@@ -529,22 +530,26 @@ export const fieldForceService = {
       const mr = list.find((item) => item.id === id);
       if (!mr) return null;
 
-      const [visits, orders, collections, audits] = await Promise.all([
+      const now = new Date();
+      const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const [visits, orders, collections, audits, dayTargets, rawMr] = await Promise.all([
         visitService.getVisits({ mrId: id, limit: 100 }),
         orderService.getOrders({ mrId: id, limit: 100 }),
         collectionService.getCollections({ mrId: id, limit: 100 }),
         presenceService.getPresenceAudits({ mrId: id }).catch(() => []),
+        // Today's call target comes from the MR's tour plan; the monthly target from the admin's settings.
+        apiClient.get<any>("/targets/today", { params: { mrId: id, date: localToday } }),
+        apiClient.get<any>(`/mrs/${id}`),
       ]);
 
-      // No target configured => show 0 instead of an invented figure.
-      const targetAmount = mr.monthlyTarget || 0;
+      const targetAmount = Number(dayTargets?.monthlyTargetAmount) || 0;
       const achievedAmount = mr.monthlyAchieved || 0;
       const achievementRate = targetAmount > 0 ? Math.round((achievedAmount / targetAmount) * 100) : 0;
       const shortfall = Math.max(0, targetAmount - achievedAmount);
       const visitTarget = mr.visitTarget || 0;
       const visitAchieved = visits.filter((v) => v.status === "COMPLETED").length;
       const visitAchievementRate = visitTarget > 0 ? Math.round((visitAchieved / visitTarget) * 100) : 0;
-      const dailyCallGoal = 10;
+      const dailyCallGoal = Number(dayTargets?.todayCallTarget) || 0;
 
       let productsPromotedCount = 0;
       let samplesDistributedTotal = 0;
@@ -590,6 +595,9 @@ export const fieldForceService = {
           visitAchieved,
           visitAchievementRate,
           dailyCallGoal,
+          fixedMonthlyTarget: Number(rawMr?.monthlyTargetAmount) || 0,
+          monthlyTargetSource: dayTargets?.monthlyTargetSource === "MONTH_TARGET" ? "MONTH_TARGET" : "MR_FIXED",
+          tourPlanStatus: dayTargets?.tourPlanStatus ?? null,
         },
         productActivity: {
           auditsCount: audits.length,
@@ -636,8 +644,8 @@ export const fieldForceService = {
     const achievedAmount = Number(tgt?.achievedAmount) || mr.monthlyAchieved;
     const achievementRate = Math.round((achievedAmount / targetAmount) * 100);
     const shortfall = Math.max(0, targetAmount - achievedAmount);
-    const visitTarget = tgt?.visitTarget || 220;
-    const visitAchieved = tgt?.visitAchieved || 85;
+    const visitTarget = tgt?.visitTarget || 0;
+    const visitAchieved = tgt?.visitAchieved || 0;
     const visitAchievementRate = Math.round((visitAchieved / visitTarget) * 100);
     const dailyCallGoal = tgt?.dailyCallGoal || 10;
 
@@ -689,6 +697,9 @@ export const fieldForceService = {
         visitAchieved,
         visitAchievementRate,
         dailyCallGoal,
+        fixedMonthlyTarget: targetAmount,
+        monthlyTargetSource: "MR_FIXED",
+        tourPlanStatus: null,
       },
       productActivity: {
         auditsCount: mrAudits.length,
@@ -873,7 +884,7 @@ export const fieldForceService = {
         lastName: data.lastName.trim(),
         name: `${data.firstName.trim()} ${data.lastName.trim()}`,
         email: data.email.trim().toLowerCase(),
-        phone: data.phone || "+91 98400 99999",
+        phone: data.phone || "",
         role: data.role,
         status: "ACTIVE",
         employeeCode: `EMP-${Math.floor(100 + Math.random() * 900)}`,
@@ -882,6 +893,10 @@ export const fieldForceService = {
       mockUsers.push(newMockUser as any);
       return newMockUser;
     }
+  },
+
+  async updateMonthlyTarget(mrId: string, monthlyTargetAmount: number): Promise<any> {
+    return apiClient.put<any>(`/mrs/${mrId}`, { monthlyTargetAmount });
   },
 
   async updateMRTerritory(mrId: string, territoryId: string, managerId?: string): Promise<any> {

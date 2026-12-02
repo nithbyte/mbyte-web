@@ -20,7 +20,7 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import { useMRDetails, useCurrentUser, useChangeRole, useResetPassword } from "@/hooks";
+import { useMRDetails, useCurrentUser, useChangeRole, useResetPassword, useUpdateMonthlyTarget } from "@/hooks";
 import { useFilterStore } from "@/store";
 import { analysisService, MrAnalysisData } from "@/services/analysisService";
 import { formatCurrency, formatDate } from "@/lib/utils";
@@ -1607,6 +1607,13 @@ export function MRDetailsView({ id }: { id: string }) {
                 <span className="text-slate-500">Monthly Sales Quota</span>
                 <span className="font-bold">{formatCurrency(target.targetAmount)}</span>
               </div>
+              <MonthlyTargetEditor
+                key={target.fixedMonthlyTarget}
+                mrId={mr.id}
+                fixedAmount={target.fixedMonthlyTarget}
+                overriddenThisMonth={target.monthlyTargetSource === "MONTH_TARGET"}
+                canEdit={canonicalRole === "ADMIN"}
+              />
               <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
                 <span className="text-slate-500">Achieved Commercial Value</span>
                 <span className="font-bold text-emerald-600">{formatCurrency(liveAchievedAmount)}</span>
@@ -1647,8 +1654,10 @@ export function MRDetailsView({ id }: { id: string }) {
                 <span className="font-semibold">{target.visitAchievementRate}%</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-slate-500">Daily Target Expectation</span>
-                <span className="font-semibold">{target.dailyCallGoal} doctor visits / day</span>
+                <span className="text-slate-500">Today&apos;s Call Target (tour plan)</span>
+                <span className="font-semibold">
+                  {target.tourPlanStatus ? `${target.dailyCallGoal} calls` : "No tour plan for this month"}
+                </span>
               </div>
             </CardContent>
           </Card>
@@ -1938,6 +1947,61 @@ export function MRDetailsView({ id }: { id: string }) {
           </div>
         </div>
       </Modal>
+    </div>
+  );
+}
+
+function MonthlyTargetEditor({
+  mrId,
+  fixedAmount,
+  overriddenThisMonth,
+  canEdit,
+}: {
+  mrId: string;
+  fixedAmount: number;
+  overriddenThisMonth: boolean;
+  canEdit: boolean;
+}) {
+  const update = useUpdateMonthlyTarget(mrId);
+  const [value, setValue] = useState(String(fixedAmount || ""));
+  const amount = Number(value);
+  const valid = value.trim() !== "" && Number.isFinite(amount) && amount >= 0;
+
+  return (
+    <div className="py-1.5 border-b border-slate-100 dark:border-slate-800 space-y-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor="mr-monthly-target" className="text-slate-500">
+          Fixed Monthly Target (₹)
+        </label>
+        {canEdit ? (
+          <div className="flex items-center gap-2">
+            <Input
+              id="mr-monthly-target"
+              type="number"
+              min={0}
+              step={1000}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              className="h-8 w-32 text-xs"
+            />
+            <Button
+              size="sm"
+              disabled={!valid || amount === fixedAmount || update.isPending}
+              onClick={() => update.mutate(amount)}
+            >
+              {update.isPending ? "Saving…" : "Save"}
+            </Button>
+          </div>
+        ) : (
+          <span id="mr-monthly-target" className="font-bold">{formatCurrency(fixedAmount)}</span>
+        )}
+      </div>
+      {update.isError ? (
+        <p role="alert" className="text-rose-600">{(update.error as Error)?.message || "Could not save the target."}</p>
+      ) : null}
+      {overriddenThisMonth ? (
+        <p className="text-slate-500">A target set for this month in Targets overrides this amount.</p>
+      ) : null}
     </div>
   );
 }

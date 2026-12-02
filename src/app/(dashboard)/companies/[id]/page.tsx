@@ -38,10 +38,18 @@ import {
   DollarSign,
   Clock,
   Sparkles,
+  Truck,
+  Navigation,
+  Presentation,
+  Megaphone,
+  ClipboardList,
+  FileText,
+  Target,
+  GraduationCap,
+  BarChart3,
   UserPlus,
   SlidersHorizontal,
   RotateCcw,
-  Megaphone,
   Globe,
 } from "lucide-react";
 import { chatService } from "@/services/chatService";
@@ -83,6 +91,15 @@ const FEATURE_ICONS: Record<string, React.ReactNode> = {
   Phone: <Phone className="h-4 w-4" />,
   DollarSign: <DollarSign className="h-4 w-4" />,
   Clock: <Clock className="h-4 w-4" />,
+  Truck: <Truck className="h-4 w-4" />,
+  Navigation: <Navigation className="h-4 w-4" />,
+  Presentation: <Presentation className="h-4 w-4" />,
+  Megaphone: <Megaphone className="h-4 w-4" />,
+  ClipboardList: <ClipboardList className="h-4 w-4" />,
+  FileText: <FileText className="h-4 w-4" />,
+  Target: <Target className="h-4 w-4" />,
+  GraduationCap: <GraduationCap className="h-4 w-4" />,
+  BarChart3: <BarChart3 className="h-4 w-4" />,
 };
 
 type ActiveTab = "USERS" | "FEATURES" | "SETTINGS" | "ANNOUNCEMENTS";
@@ -330,17 +347,15 @@ export default function TenantDetailsPage() {
     }
   };
 
+  // A user can only lose features the company has; "on" means "as the company plan allows".
   const handleToggleUserFeature = (key: keyof AppFeatures) => {
-    // Current effective value: user override (if defined) or tenant default
-    const currentEffective =
-      typeof userFeatureOverrides[key] === "boolean"
-        ? userFeatureOverrides[key]
-        : localFeatures[key];
-
-    setUserFeatureOverrides((prev) => ({
-      ...prev,
-      [key]: !currentEffective,
-    }));
+    if (!localFeatures[key]) return;
+    setUserFeatureOverrides((prev) => {
+      const next = { ...prev };
+      if (next[key] === false) delete next[key];
+      else next[key] = false;
+      return next;
+    });
   };
 
   const handleResetUserToDefaults = () => {
@@ -353,7 +368,10 @@ export default function TenantDetailsPage() {
     try {
       await updateUserFeaturesMutation.mutateAsync({
         userId: featureModalUser.id,
-        features: userFeatureOverrides,
+        // Send every key so switching back on (or "reset") clears the stored override.
+        features: Object.fromEntries(
+          APP_FEATURES_METADATA.map((m) => [m.key, userFeatureOverrides[m.key] !== false]),
+        ) as Partial<AppFeatures>,
         organizationId: orgId || featureModalUser.organizationId,
       });
       queryClient.invalidateQueries({ queryKey: ["currentUser"] });
@@ -1380,8 +1398,9 @@ export default function TenantDetailsPage() {
 
           <div className="max-h-[360px] overflow-y-auto space-y-2.5 pr-1">
             {APP_FEATURES_METADATA.map((meta) => {
-              const hasOverride = typeof userFeatureOverrides[meta.key] === "boolean";
-              const isEnabled = hasOverride ? userFeatureOverrides[meta.key]! : localFeatures[meta.key];
+              const inPlan = localFeatures[meta.key];
+              const hasOverride = inPlan && userFeatureOverrides[meta.key] === false;
+              const isEnabled = inPlan && !hasOverride;
 
               return (
                 <div
@@ -1409,7 +1428,12 @@ export default function TenantDetailsPage() {
                         </span>
                         {hasOverride && (
                           <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                            Custom Override
+                            Turned off for this user
+                          </span>
+                        )}
+                        {!inPlan && (
+                          <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                            Not in company plan
                           </span>
                         )}
                       </div>
@@ -1422,7 +1446,11 @@ export default function TenantDetailsPage() {
                   <button
                     type="button"
                     onClick={() => handleToggleUserFeature(meta.key)}
-                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                    disabled={!inPlan}
+                    role="switch"
+                    aria-checked={isEnabled}
+                    aria-label={`${meta.title} for this user`}
+                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                       isEnabled ? "bg-[#FF6B00]" : "bg-slate-300 dark:bg-slate-700"
                     }`}
                   >

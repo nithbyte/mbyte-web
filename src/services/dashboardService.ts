@@ -223,7 +223,7 @@ export const dashboardService = {
     const mrIds = new Set(filteredMRs.map((m) => m.id));
     const rawVisits = mockVisits as unknown as MockVisitItem[];
     const todayVisits = rawVisits.filter(
-      (v) => (v.scheduledDate === "2026-10-08" || v.plannedDate === "2026-10-08") && mrIds.has(v.mrId)
+      (v) => (v.scheduledDate === new Date().toISOString().slice(0, 10) || v.plannedDate === new Date().toISOString().slice(0, 10)) && mrIds.has(v.mrId)
     );
 
     const plannedToday = todayVisits.length;
@@ -329,7 +329,7 @@ export const dashboardService = {
     const rawTargets = mockTargets as unknown as MockTargetItem[];
     const filteredTargets = rawTargets.filter((t) => mrIds.has(t.mrId));
     const monthlyTargetTotal = filteredTargets.reduce(
-      (sum, t) => sum + (t.targetAmount || 450000),
+      (sum, t) => sum + (t.targetAmount || 0),
       0
     );
     const monthlyAchievedTotal = filteredTargets.reduce(
@@ -350,7 +350,7 @@ export const dashboardService = {
         : "BEHIND";
 
     return Promise.resolve({
-      date: "2026-10-08",
+      date: new Date().toISOString().slice(0, 10),
       fieldForce: {
         total: filteredMRs.length,
         activeToday: filteredMRs.length,
@@ -431,7 +431,7 @@ export const dashboardService = {
           doctorName: v.customerName,
           specialty: "Clinic",
           mrName: v.mrName || "Medical Representative",
-          territoryName: (v as any).territoryName || "Chennai Central",
+          territoryName: (v as any).territoryName || "—",
           scheduledTime: (v as any).scheduledStartTime || "11:00 AM",
           priority: "NORMAL",
         }));
@@ -480,7 +480,7 @@ export const dashboardService = {
           customerName: v.customerName,
           customerType: v.customerType,
           mrName: v.mrName || "Medical Representative",
-          territoryName: (v as any).territoryName || "Field Territory",
+          territoryName: (v as any).territoryName || "—",
           distanceMeters: v.distanceMeters || v.verifiedDistance || 380,
           reason: v.exceptionReason || "Physician relocated / GPS shadow at clinic site",
           requestedAt: v.exceptionRequestedAt || v.createdAt || new Date().toISOString(),
@@ -510,7 +510,7 @@ export const dashboardService = {
 
     const currentUser = await authService.getCurrentUser();
     const effectiveOrgId = currentUser?.role !== "SUPER_ADMIN" ? currentUser?.organizationId : undefined;
-    const today = "2026-10-08";
+    const today = new Date().toISOString().slice(0, 10);
     let filteredMRs = [...mockMRs];
     if (effectiveOrgId) {
       filteredMRs = filteredMRs.filter((m) => isOrgMatch(m.organizationId, effectiveOrgId));
@@ -528,7 +528,7 @@ export const dashboardService = {
 
     filteredMRs.forEach((mr) => {
       const tgt = targets.find((t) => t.mrId === mr.id);
-      const targetAmount = tgt?.targetAmount || 450000;
+      const targetAmount = tgt?.targetAmount || 0;
       const achievedAmount = tgt?.achievedAmount || 0;
       const achievementPercent = Math.round((achievedAmount / targetAmount) * 100);
 
@@ -573,7 +573,7 @@ export const dashboardService = {
           doctorName: v.customerName || doc?.name || "Doctor",
           specialty: doc?.specialty || "Clinic",
           mrName: mr?.user ? `${mr.user.firstName} ${mr.user.lastName}` : v.mrId,
-          territoryName: territory?.name || "Tamil Nadu",
+          territoryName: territory?.name || "—",
           scheduledTime: v.scheduledStartTime || "11:00 AM",
           priority: v.priority || "NORMAL",
         });
@@ -627,10 +627,10 @@ export const dashboardService = {
         customerName: v.customerName || "Customer",
         customerType: v.customerType || "DOCTOR",
         mrName: v.mrName || "Medical Representative",
-        territoryName: v.territoryName || "Field Territory",
+        territoryName: v.territoryName || "—",
         distanceMeters: v.distanceMeters || 380,
         reason: v.exceptionReason || "Physician relocated / GPS shadow at clinic site",
-        requestedAt: v.exceptionRequestedAt || "2026-10-08T10:10:00.000Z",
+        requestedAt: v.exceptionRequestedAt || "",
         status: "PENDING_REVIEW",
       }));
 
@@ -719,7 +719,7 @@ export const dashboardService = {
       availableMRs = availableMRs.filter((m) => isOrgMatch(m.organizationId, effectiveOrgId));
     }
 
-    const today = "2026-10-08";
+    const today = new Date().toISOString().slice(0, 10);
     const rawVisits = mockVisits as unknown as MockVisitItem[];
     const rawPresence = mockProductPresence as unknown as MockPresenceItem[];
 

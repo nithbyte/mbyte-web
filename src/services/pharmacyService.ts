@@ -376,7 +376,7 @@ export const pharmacyService = {
       audits.slice(0, 5).forEach((a) => {
         history.push({
           id: a.id,
-          date: a.auditedAt || "2026-10-08",
+          date: a.auditedAt || "",
           type: "AUDIT",
           title: `Stock Audit: ${a.productName}`,
           subtitle: `Status: ${a.status} (Qty: ${a.currentQuantity || 0})`,

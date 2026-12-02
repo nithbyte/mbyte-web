@@ -212,6 +212,11 @@ export interface MRDetailsData {
     visitAchieved: number;
     visitAchievementRate: number;
     dailyCallGoal: number;
+    /** Fixed monthly target set by the admin on the MR (a target row for the month overrides it). */
+    fixedMonthlyTarget: number;
+    monthlyTargetSource: "MONTH_TARGET" | "MR_FIXED";
+    /** Status of today's tour plan, or null when there is none. */
+    tourPlanStatus: string | null;
   };
   productActivity: MRProductActivity;
 }

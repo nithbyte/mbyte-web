@@ -13,7 +13,7 @@ function mapApiPresenceAudit(a: any): ProductPresenceAudit {
     pharmacyId: a.pharmacyId || a.customerId,
     pharmacyName: a.customer?.name || a.pharmacyName || "Pharmacy",
     territoryId: a.territoryId || a.territory?.id,
-    territoryName: a.territory?.name || "Central Territory",
+    territoryName: a.territory?.name || "—",
     mrId: a.mrId,
     mrName: a.mr?.name || "Field MR",
     auditedByMrId: a.mrId,

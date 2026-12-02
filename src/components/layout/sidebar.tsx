@@ -117,7 +117,6 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               icon: CalendarCheck,
               badge: "LIVE",
               badgeVariant: "live",
-              featureKey: "geomapping",
             },
             {
               title: "Live MR Tracking",
@@ -125,7 +124,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               icon: Radio,
               badge: "LIVE",
               badgeVariant: "live",
-              featureKey: "geomapping",
+              featureKey: "liveTracking",
             },
             {
               title: "Tour Plans (MTP)",
@@ -264,22 +263,24 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               title: "Shift Attendance",
               href: "/attendance",
               icon: Clock,
-              featureKey: "leaveManagement",
             },
             {
               title: "Company Campaigns",
               href: "/campaigns",
               icon: Flag,
+              featureKey: "campaigns",
             },
             {
               title: "Training & Quizzes",
               href: "/training",
               icon: GraduationCap,
+              featureKey: "training",
             },
             {
               title: "Surveys & Feedback",
               href: "/surveys",
               icon: ClipboardList,
+              featureKey: "surveys",
             },
           ],
         },
@@ -290,6 +291,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               title: "Reports & Analytics",
               href: "/reports",
               icon: BarChart3,
+              featureKey: "reports",
             },
             {
               title: "System Settings",
@@ -316,7 +318,6 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               icon: CalendarCheck,
               badge: "LIVE",
               badgeVariant: "live",
-              featureKey: "geomapping",
             },
             {
               title: "Live MR Tracking",
@@ -324,7 +325,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               icon: Radio,
               badge: "LIVE",
               badgeVariant: "live",
-              featureKey: "geomapping",
+              featureKey: "liveTracking",
             },
             {
               title: "Tour Plans (MTP)",
@@ -452,22 +453,24 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               title: "Shift Attendance",
               href: "/attendance",
               icon: Clock,
-              featureKey: "leaveManagement",
             },
             {
               title: "Company Campaigns",
               href: "/campaigns",
               icon: Flag,
+              featureKey: "campaigns",
             },
             {
               title: "Training & Quizzes",
               href: "/training",
               icon: GraduationCap,
+              featureKey: "training",
             },
             {
               title: "Surveys & Feedback",
               href: "/surveys",
               icon: ClipboardList,
+              featureKey: "surveys",
             },
           ],
         },
@@ -478,6 +481,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               title: "Territory Reports",
               href: "/reports",
               icon: BarChart3,
+              featureKey: "reports",
             },
             {
               title: "Account Settings",
