@@ -188,7 +188,10 @@ export default function PrivacyPolicyPage() {
           </Section>
         </div>
 
-        <footer className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+        <footer className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-sm text-muted-foreground">
+          <Link href="/terms" className="text-primary hover:underline">
+            Terms of Use
+          </Link>
           <Link href="/login" className="text-primary hover:underline">
             Back to MediqByte
           </Link>
