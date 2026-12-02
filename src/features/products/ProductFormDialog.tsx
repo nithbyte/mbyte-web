@@ -195,7 +195,7 @@ export const ProductFormDialog: React.FC<ProductFormDialogProps> = ({
                       onClick={handleQuickAddCategory}
                       disabled={isCreatingCategory}
                       id="btn-save-inline-category"
-                    >
+                     aria-label="Add category">
                       <Check className="h-3.5 w-3.5" />
                     </Button>
                     <Button
@@ -208,7 +208,7 @@ export const ProductFormDialog: React.FC<ProductFormDialogProps> = ({
                         setNewCatName("");
                         setQuickCatError(null);
                       }}
-                    >
+                     aria-label="Close">
                       <X className="h-3.5 w-3.5" />
                     </Button>
                   </div>

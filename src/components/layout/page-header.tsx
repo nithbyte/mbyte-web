@@ -19,25 +19,27 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6",
+        // Stack actions under the title until there is room for both; otherwise long titles got squeezed
+        // into a narrow column and wrapped onto three lines.
+        "flex flex-col gap-4 pb-6 xl:flex-row xl:items-start xl:justify-between",
         className
       )}
     >
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <h1 className="text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
             {title}
           </h1>
           {badge}
         </div>
         {description && (
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             {description}
           </p>
         )}
       </div>
 
-      {actions && <div className="flex items-center gap-2.5">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

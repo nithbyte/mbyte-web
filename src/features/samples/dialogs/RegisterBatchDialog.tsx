@@ -46,7 +46,7 @@ export const RegisterBatchDialog: React.FC<RegisterBatchDialogProps> = ({
       <form onSubmit={onSubmit} className="space-y-4 pt-2">
         <div>
           <label className="text-xs font-semibold text-foreground mb-1 block">Associated Product *</label>
-          <select
+          <select aria-label="Associated Product"
             value={batchForm.productId}
             onChange={(e) => setBatchForm({ ...batchForm, productId: e.target.value })}
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"

@@ -49,7 +49,7 @@ export const AdjustStockDialog: React.FC<AdjustStockDialogProps> = ({
       <form onSubmit={onSubmit} className="space-y-4 pt-2">
         <div>
           <label className="text-xs font-semibold text-foreground mb-1 block">Stock Location / Custody *</label>
-          <select
+          <select aria-label="Stock Location / Custody"
             value={adjustForm.mrId}
             onChange={(e) => setAdjustForm({ ...adjustForm, mrId: e.target.value })}
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"
@@ -65,7 +65,7 @@ export const AdjustStockDialog: React.FC<AdjustStockDialogProps> = ({
 
         <div>
           <label className="text-xs font-semibold text-foreground mb-1 block">Sample Batch *</label>
-          <select
+          <select aria-label="Sample Batch"
             value={adjustForm.batchId}
             onChange={(e) => setAdjustForm({ ...adjustForm, batchId: e.target.value })}
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"
@@ -83,7 +83,7 @@ export const AdjustStockDialog: React.FC<AdjustStockDialogProps> = ({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-foreground mb-1 block">Adjustment Reason *</label>
-            <select
+            <select aria-label="Adjustment Reason"
               value={adjustForm.movementType}
               onChange={(e) =>
                 setAdjustForm({ ...adjustForm, movementType: e.target.value as SampleMovementType })

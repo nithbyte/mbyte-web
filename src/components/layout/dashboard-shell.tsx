@@ -130,12 +130,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // normalizeRole(undefined) defaults to "ADMIN", so before the persisted user is restored on a hard
+    // load a Super Admin looked like a Company Admin and was bounced from /companies to "/".
+    if (!currentUser?.role) return;
     if (canonicalRole === "SUPER_ADMIN" && (pathname === "/" || pathname === "/dashboard")) {
       router.replace("/companies");
-    } else if (canonicalRole && canonicalRole !== "SUPER_ADMIN" && pathname.startsWith("/companies")) {
+    } else if (canonicalRole !== "SUPER_ADMIN" && pathname.startsWith("/companies")) {
       router.replace("/");
     }
-  }, [canonicalRole, pathname, router]);
+  }, [canonicalRole, currentUser?.role, pathname, router]);
 
   const userOrgSlug =
     currentUser?.organization?.slug ||

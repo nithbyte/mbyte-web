@@ -4,6 +4,11 @@ import { authService } from "./authService";
 import { isOrgMatch, getLocalTodayDate } from "../lib/utils";
 import type { Visit, VisitQueryParams, VisitCounts } from "../types";
 
+function toCoord(value: unknown): number | null {
+  const n = value === null || value === undefined || value === "" ? NaN : Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
 function mapApiVisit(v: any): Visit {
   const customerName = v.customer?.name || v.customerName || "Customer";
   const customerAddress = v.customer?.address || v.customerAddress || "Address";
@@ -88,6 +93,8 @@ function mapApiVisit(v: any): Visit {
     customerType: v.customerType || "DOCTOR",
     specialty,
     customerAddress,
+    customerLatitude: toCoord(v.customer?.latitude ?? v.doctor?.latitude ?? v.pharmacy?.latitude ?? v.customerLatitude),
+    customerLongitude: toCoord(v.customer?.longitude ?? v.doctor?.longitude ?? v.pharmacy?.longitude ?? v.customerLongitude),
     plannedDate: v.scheduledDate?.split("T")[0] || getLocalTodayDate(),
     scheduledDate: v.scheduledDate?.split("T")[0] || getLocalTodayDate(),
     scheduledStartTime: scheduledStartTimeStr || "10:00 AM",

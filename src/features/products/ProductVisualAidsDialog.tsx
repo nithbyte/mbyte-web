@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/utils";
 import type { Product } from "@/types";
 import { ExternalLink, Upload, Loader2, Trash2, FileText } from "lucide-react";
 import { useVisualAids } from "@/hooks/useProducts";
+import { openFile, formatFileSize } from "@/lib/open-file";
 
 interface ProductVisualAidsDialogProps {
   product: Product | null;
@@ -93,17 +94,16 @@ export const ProductVisualAidsDialog: React.FC<ProductVisualAidsDialogProps> = (
                   </p>
                   <div className="pt-2 flex items-center justify-between">
                     <span className="text-[10px] font-mono text-slate-400">
-                      {va.fileSizeBytes ? `${(va.fileSizeBytes / 1024 / 1024).toFixed(1)} MB` : "Optimized for Tablet"}
+                      {formatFileSize(va.fileSizeBytes) || "Optimized for Tablet"}
                     </span>
-                    <a
-                      href={va.fileUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700"
+                    <button
+                      type="button"
+                      onClick={() => openFile(va.fileUrl)}
+                      className="inline-flex items-center gap-1 rounded text-xs font-semibold text-sky-600 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
                     >
                       <span>Open Detailing Deck</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
               </div>

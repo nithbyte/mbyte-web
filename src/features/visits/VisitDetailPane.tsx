@@ -166,10 +166,11 @@ export const VisitDetailPane: React.FC<VisitDetailPaneProps> = ({
       <div className="p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-340px)] text-xs">
         {/* Geofence Radar & Map */}
         <GeofenceVerificationMap
-          clinicLat={visit.verifiedLatitude}
-          clinicLng={visit.verifiedLongitude}
-          mrLat={visit.latitude ?? visit.verifiedLatitude}
-          mrLng={visit.longitude ?? visit.verifiedLongitude}
+          clinicLat={visit.customerLatitude}
+          clinicLng={visit.customerLongitude}
+          mrLat={visit.verifiedLatitude ?? visit.latitude}
+          mrLng={visit.verifiedLongitude ?? visit.longitude}
+          accuracyMeters={visit.gpsAccuracy}
           distanceMeters={visit.distanceMeters}
           verificationStatus={visit.verificationStatus}
           customerName={visit.customerName}

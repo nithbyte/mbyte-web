@@ -51,7 +51,7 @@ export const DispatchSampleDialog: React.FC<DispatchSampleDialogProps> = ({
       <form onSubmit={onSubmit} className="space-y-4 pt-2">
         <div>
           <label className="text-xs font-semibold text-foreground mb-1 block">Target Medical Representative *</label>
-          <select
+          <select aria-label="Target Medical Representative"
             value={dispatchForm.targetMrId}
             onChange={(e) => setDispatchForm({ ...dispatchForm, targetMrId: e.target.value })}
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"
@@ -100,7 +100,7 @@ export const DispatchSampleDialog: React.FC<DispatchSampleDialogProps> = ({
           {dispatchForm.items.map((item, idx) => (
             <div key={idx} className="flex items-center gap-2 p-2 bg-muted/30 rounded-lg border">
               <div className="flex-1">
-                <select
+                <select aria-label="Batch filter"
                   value={item.batchId}
                   onChange={(e) => {
                     const updated = [...dispatchForm.items];
@@ -147,7 +147,7 @@ export const DispatchSampleDialog: React.FC<DispatchSampleDialogProps> = ({
                     const updated = dispatchForm.items.filter((_, i) => i !== idx);
                     setDispatchForm({ ...dispatchForm, items: updated });
                   }}
-                >
+                 aria-label="Remove item">
                   <Trash2 className="w-3.5 h-3.5" />
                 </Button>
               )}

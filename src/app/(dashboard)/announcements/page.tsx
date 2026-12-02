@@ -334,7 +334,7 @@ function AnnouncementsContent() {
           <button
             onClick={() => setStatusMessage(null)}
             className="text-gray-400 hover:text-gray-600 dark:hover:text-white p-1 rounded-md"
-          >
+           aria-label="Dismiss message">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -364,7 +364,7 @@ function AnnouncementsContent() {
               <label className="text-xs font-semibold text-slate-600 dark:text-gray-300 whitespace-nowrap flex items-center gap-1">
                 <Building2 className="w-3.5 h-3.5 text-[#FF6B00]" /> Select Tenant:
               </label>
-              <select
+              <select aria-label="Tenant org filter"
                 value={selectedTenantOrgId}
                 onChange={(e) => {
                   setSelectedTenantOrgId(e.target.value);
@@ -812,7 +812,7 @@ function AnnouncementsContent() {
                   <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1.5">
                     Select Target Tenant Organization *
                   </label>
-                  <select
+                  <select aria-label="Select Target Tenant Organization"
                     value={formTargetOrgId}
                     onChange={(e) => setFormTargetOrgId(e.target.value)}
                     required

@@ -581,7 +581,7 @@ export function DoctorsRegistryPage({
 
                 {/* Territory */}
                 <div>
-                  <select
+                  <select aria-label="Territory filter"
                     value={territoryId}
                     onChange={(e) => setTerritoryId(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -597,7 +597,7 @@ export function DoctorsRegistryPage({
 
                 {/* Specialty */}
                 <div>
-                  <select
+                  <select aria-label="Specialty filter"
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -613,7 +613,7 @@ export function DoctorsRegistryPage({
 
                 {/* Priority Tier */}
                 <div>
-                  <select
+                  <select aria-label="Tier filter"
                     value={tier}
                     onChange={(e) => setTier(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -628,7 +628,7 @@ export function DoctorsRegistryPage({
 
                 {/* Approval Status Filter */}
                 <div>
-                  <select
+                  <select aria-label="Approval status filter"
                     value={approvalStatusFilter}
                     onChange={(e) => setApprovalStatusFilter(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -828,7 +828,7 @@ export function DoctorsRegistryPage({
                                 variant="ghost"
                                 size="sm"
                                 className="h-7 text-xs px-2"
-                              >
+                               aria-label="View visit history">
                                 <HistoryIcon className="h-3 w-3 text-sky-600" />
                               </Button>
                             </Link>
@@ -1153,7 +1153,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Specialty *</label>
-              <select
+              <select aria-label="Specialty"
                 value={formState.specialty}
                 onChange={(e) => setFormState({ ...formState, specialty: e.target.value })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1168,7 +1168,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Priority Tier *</label>
-              <select
+              <select aria-label="Priority Tier"
                 value={formState.tier}
                 onChange={(e) => setFormState({ ...formState, tier: e.target.value as DoctorTier })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1182,7 +1182,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Territory *</label>
-              <select
+              <select aria-label="Territory"
                 value={formState.territoryId}
                 onChange={(e) => setFormState({ ...formState, territoryId: e.target.value })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1354,7 +1354,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Specialty *</label>
-              <select
+              <select aria-label="Specialty"
                 value={formState.specialty}
                 onChange={(e) => setFormState({ ...formState, specialty: e.target.value })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1369,7 +1369,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Priority Tier *</label>
-              <select
+              <select aria-label="Priority Tier"
                 value={formState.tier}
                 onChange={(e) => setFormState({ ...formState, tier: e.target.value as DoctorTier })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1383,7 +1383,7 @@ export function DoctorsRegistryPage({
 
             <div>
               <label className="font-semibold text-slate-700 dark:text-slate-300">Territory *</label>
-              <select
+              <select aria-label="Territory"
                 value={formState.territoryId}
                 onChange={(e) => setFormState({ ...formState, territoryId: e.target.value })}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 mt-1 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"

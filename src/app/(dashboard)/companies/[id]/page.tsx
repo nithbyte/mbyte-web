@@ -596,7 +596,7 @@ export default function TenantDetailsPage() {
             </span>
             <span className="text-xs text-slate-400">radius</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">PostGIS authoritative visit boundary</p>
+          <p className="text-[11px] text-slate-500 mt-1">Distance used to verify visit check-ins</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
@@ -690,7 +690,7 @@ export default function TenantDetailsPage() {
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Filter className="h-3.5 w-3.5" />
                 <span>Role:</span>
-                <select
+                <select aria-label="Role filter"
                   value={roleFilter}
                   onChange={(e) => setRoleFilter(e.target.value)}
                   className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
@@ -704,7 +704,7 @@ export default function TenantDetailsPage() {
 
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <span>Status:</span>
-                <select
+                <select aria-label="Status filter"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
                   className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
@@ -1524,7 +1524,7 @@ export default function TenantDetailsPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Role *
               </label>
-              <select
+              <select aria-label="Role"
                 value={addUserForm.role}
                 onChange={(e) => {
                   const role = e.target.value;

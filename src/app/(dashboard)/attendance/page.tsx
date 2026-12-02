@@ -478,7 +478,7 @@ export default function AttendancePage() {
         {activeTab === "corrections" && (
           <div className="flex items-center space-x-2">
             <Filter className="w-4 h-4 text-muted-foreground" />
-            <select
+            <select aria-label="Correction status filter"
               value={selectedCorrectionStatus}
               onChange={(e) => setSelectedCorrectionStatus(e.target.value)}
               className="text-sm bg-background border border-input rounded-md px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary"
@@ -494,7 +494,7 @@ export default function AttendancePage() {
         {activeTab === "leaves" && (
           <div className="flex items-center space-x-2">
             <Filter className="w-4 h-4 text-muted-foreground" />
-            <select
+            <select aria-label="Leave status filter"
               value={selectedLeaveStatus}
               onChange={(e) => setSelectedLeaveStatus(e.target.value)}
               className="text-sm bg-background border border-input rounded-md px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary"

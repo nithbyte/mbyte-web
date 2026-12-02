@@ -138,7 +138,7 @@ export function DashboardOverview() {
   if (isLoading || !data) {
     return (
       <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {[1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-32 w-full rounded-xl" />
           ))}
@@ -306,7 +306,7 @@ export function DashboardOverview() {
       {/* ============================================================ */}
       {/* 1. Core 5-Question KPI Row (Answers questions 1 to 5 at a glance) */}
       {/* ============================================================ */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
         {/* Q1: Where is my team? */}
         <MetricCard
           title="1. Where Is My Team?"
@@ -371,9 +371,9 @@ export function DashboardOverview() {
       {/* 2. "WHAT NEEDS ATTENTION?" (Critical Alerts Matrix)          */}
       {/* ============================================================ */}
       <Card className="border-rose-200/90 bg-rose-50/50 backdrop-blur-2xl shadow-[0_8px_32px_rgba(244,63,94,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.95)] dark:border-rose-900/40 dark:bg-rose-950/20 dark:shadow-none">
-        <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
+        <CardHeader className="flex flex-col gap-3 pb-3 2xl:flex-row 2xl:items-center 2xl:justify-between">
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
               <CardTitle className="text-base font-bold text-rose-900 dark:text-rose-100 flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-rose-600 dark:text-rose-400" />
@@ -389,7 +389,7 @@ export function DashboardOverview() {
           </div>
 
           {/* Alert Filter Chips */}
-          <div className="flex flex-wrap gap-1.5 mt-3 sm:mt-0">
+          <div className="flex flex-wrap gap-1.5">
             <Button
               variant={activeAttentionTab === "ALL" ? "default" : "outline"}
               size="sm"

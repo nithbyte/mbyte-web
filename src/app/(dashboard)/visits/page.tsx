@@ -248,7 +248,7 @@ export default function VisitsPage() {
       {/* Page Header */}
       <PageHeader
         title="Field Visit Management & Detailing Operations"
-        description="Desktop field operations workspace: live doctor calls, in-clinic detailing logs, PostGIS 200m geofence radius audit, and supervisory accompaniment."
+        description="Today's doctor and chemist calls, GPS check-ins within the 200 m visit radius, detailing activity and manager accompaniment."
         badge={
           <Badge variant="success" className="gap-1">
             <Radio className="h-3 w-3 animate-pulse" />
@@ -419,7 +419,7 @@ export default function VisitsPage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Schedule Date
               </label>
-              <select
+              <select aria-label="Schedule Date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 suppressHydrationWarning
@@ -445,7 +445,7 @@ export default function VisitsPage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Field Representative
               </label>
-              <select
+              <select aria-label="Field Representative"
                 value={selectedMR}
                 onChange={(e) => setSelectedMR(e.target.value)}
                 suppressHydrationWarning
@@ -466,7 +466,7 @@ export default function VisitsPage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Territory Zone
               </label>
-              <select
+              <select aria-label="Territory Zone"
                 value={selectedTerritory}
                 onChange={(e) => setSelectedTerritory(e.target.value)}
                 suppressHydrationWarning
@@ -487,7 +487,7 @@ export default function VisitsPage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Customer (Doctor / Retail)
               </label>
-              <select
+              <select aria-label="Customer (Doctor / Retail)"
                 value={selectedCustomer}
                 onChange={(e) => setSelectedCustomer(e.target.value)}
                 suppressHydrationWarning
@@ -520,7 +520,7 @@ export default function VisitsPage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Call Status
               </label>
-              <select
+              <select aria-label="Call Status"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
                 suppressHydrationWarning

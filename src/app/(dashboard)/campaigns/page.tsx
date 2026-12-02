@@ -257,7 +257,7 @@ export default function CampaignsPage() {
               Date: {formatOperatingDateDisplay(operatingDate)} • Show All
             </Button>
           )}
-          <select
+          <select aria-label="Status filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="text-sm bg-background border border-input rounded-md px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary"
@@ -416,7 +416,7 @@ export default function CampaignsPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-foreground block mb-1">Status</label>
-                <select
+                <select aria-label="Status"
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as CampaignStatus)}
                   className="w-full text-sm bg-background border border-input rounded-md px-3 py-2"
@@ -428,7 +428,7 @@ export default function CampaignsPage() {
               </div>
               <div>
                 <label className="text-xs font-medium text-foreground block mb-1">Target Territory</label>
-                <select
+                <select aria-label="Target Territory"
                   value={newTargetTerritoryId}
                   onChange={(e) => setNewTargetTerritoryId(e.target.value)}
                   className="w-full text-sm bg-background border border-input rounded-md px-3 py-2"
@@ -539,7 +539,7 @@ export default function CampaignsPage() {
               </div>
               {mrList.length > 0 && (
                 <div className="flex items-center gap-2 mb-3 w-full">
-                  <select
+                  <select aria-label="Enroll mr filter"
                     value={enrollMrId}
                     onChange={(e) => setEnrollMrId(e.target.value)}
                     className="flex-1 min-w-0 text-xs bg-background border border-input rounded-md px-2.5 py-1.5 truncate"

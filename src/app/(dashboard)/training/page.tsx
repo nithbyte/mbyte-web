@@ -238,7 +238,7 @@ export default function TrainingPage() {
         </div>
 
         <div className="flex items-center space-x-2">
-          <select
+          <select aria-label="Category filter"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="text-sm bg-background border border-input rounded-md px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary"
@@ -359,7 +359,7 @@ export default function TrainingPage() {
 
             <div>
               <label className="text-xs font-medium text-foreground block mb-1">Category</label>
-              <select
+              <select aria-label="Category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full text-sm bg-background border border-input rounded-md px-3 py-2"
@@ -510,7 +510,7 @@ export default function TrainingPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-foreground block mb-1">Question Type</label>
-                <select
+                <select aria-label="Question Type"
                   value={qType}
                   onChange={(e) => setQType(e.target.value as any)}
                   className="w-full text-sm bg-background border border-input rounded-md px-3 py-2"

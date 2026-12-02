@@ -646,7 +646,7 @@ export function Sidebar() {
         <button
           onClick={() => setMobileOpen(false)}
           className="lg:hidden rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-        >
+         aria-label="Close navigation menu">
           <X className="h-5 w-5" />
         </button>
       </div>

@@ -3,14 +3,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6B00] dark:focus:ring-[#FF6B00] focus:ring-offset-2 tracking-wide",
+  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6B00] dark:focus:ring-[#FF6B00] focus:ring-offset-2 tracking-wide",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900",
+          "border-transparent bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900",
         secondary:
-          "border-transparent bg-[#F5F3EE] text-slate-800 hover:bg-[#EDEAE3] dark:bg-[#2C2C2C] dark:text-[#F5F3EE]",
+          "border-transparent bg-[#F5F3EE] text-slate-800 dark:bg-[#2C2C2C] dark:text-[#F5F3EE]",
         destructive:
           "border-transparent bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-800",
         outline: "text-slate-700 border-[#E5E1D9] dark:text-slate-200 dark:border-[#333333] dark:bg-[#242424]",
@@ -29,12 +29,13 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
   return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    // span (not div) so badges are valid inside paragraphs, headings and table cells
+    <span className={cn(badgeVariants({ variant }), className)} {...props} />
   );
 }
 

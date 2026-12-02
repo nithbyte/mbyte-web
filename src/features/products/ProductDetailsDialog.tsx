@@ -16,6 +16,7 @@ import {
   Pencil,
   Boxes,
 } from "lucide-react";
+import { openFile } from "@/lib/open-file";
 
 interface ProductDetailsDialogProps {
   product: Product | null;
@@ -198,15 +199,15 @@ export const ProductDetailsDialog: React.FC<ProductDetailsDialogProps> = ({
                         </div>
                       </div>
                     </div>
-                    <a
-                      href={va.fileUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => openFile(va.fileUrl)}
+                      className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
                       title="Open Detailing Deck"
+                      aria-label="Open Detailing Deck"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 ))}
               </div>

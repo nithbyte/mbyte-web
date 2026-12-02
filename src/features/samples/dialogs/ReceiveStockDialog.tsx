@@ -47,7 +47,7 @@ export const ReceiveStockDialog: React.FC<ReceiveStockDialogProps> = ({
       <form onSubmit={onSubmit} className="space-y-4 pt-2">
         <div>
           <label className="text-xs font-semibold text-foreground mb-1 block">Select Sample Batch *</label>
-          <select
+          <select aria-label="Select Sample Batch"
             value={receiveForm.batchId}
             onChange={(e) => setReceiveForm({ ...receiveForm, batchId: e.target.value })}
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"

@@ -43,7 +43,7 @@ export const SampleLedgerTab: React.FC<SampleLedgerTabProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground font-medium">Filter Movement:</span>
-          <select
+          <select aria-label="Filter movement type filter"
             value={filterMovementType}
             onChange={(e) => setFilterMovementType(e.target.value)}
             className="h-8 text-xs rounded-md border border-input bg-background px-2.5"

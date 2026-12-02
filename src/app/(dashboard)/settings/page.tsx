@@ -6,7 +6,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { APP_CONFIG } from "@/lib/constants";
 import { useCurrentUser } from "@/hooks";
-import { Shield, MapPin, UserCheck, Key, Lock } from "lucide-react";
+import { Shield, MapPin, UserCheck, Lock } from "lucide-react";
+import { normalizeRole } from "@/types";
+import { AccountDeletionRequestsCard } from "@/features/account/AccountDeletionRequestsCard";
 
 export default function SettingsPage() {
   const { data: currentUser } = useCurrentUser();
@@ -137,36 +139,8 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Data Architecture & API Migration Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <Key className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-              Backend API Architecture
-            </CardTitle>
-            <CardDescription>
-              Service encapsulation status & REST endpoint migration readiness
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-xs">
-            <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-slate-500">Service Layer Decoupling</span>
-              <Badge variant="success" className="text-[10px]">100% Encapsulated</Badge>
-            </div>
-            <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-slate-500">Service Interface Contracts</span>
-              <span className="font-semibold text-slate-900 dark:text-slate-100">Async Typed Promises</span>
-            </div>
-            <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-slate-500">Screen Rewrites Needed for REST</span>
-              <span className="font-semibold text-emerald-600">Zero (0) screens</span>
-            </div>
-            <div className="flex justify-between py-1.5">
-              <span className="text-slate-500">Data Fetching Library</span>
-              <span className="font-medium text-slate-900 dark:text-slate-100">TanStack Query v5</span>
-            </div>
-          </CardContent>
-        </Card>
+        {/* In-app account deletion requests (company admins) */}
+        {normalizeRole(currentUser?.role) === "ADMIN" && <AccountDeletionRequestsCard />}
       </div>
     </div>
   );

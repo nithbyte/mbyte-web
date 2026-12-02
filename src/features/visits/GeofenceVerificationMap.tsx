@@ -25,6 +25,9 @@ interface GeofenceVerificationMapProps {
   customerName: string;
   mrName: string;
   customerAddress?: string;
+  /** GPS accuracy reported with the rep's check-in, in metres. */
+  accuracyMeters?: number | null;
+  radiusMeters?: number;
 }
 
 export const GeofenceVerificationMap: React.FC<GeofenceVerificationMapProps> = ({
@@ -37,6 +40,8 @@ export const GeofenceVerificationMap: React.FC<GeofenceVerificationMapProps> = (
   customerName,
   mrName,
   customerAddress,
+  accuracyMeters,
+  radiusMeters = 200,
 }) => {
   const hasCoordinates =
     typeof clinicLat === "number" &&
@@ -107,7 +112,7 @@ export const GeofenceVerificationMap: React.FC<GeofenceVerificationMapProps> = (
       <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-xs">
         <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
           <Radio className="h-3.5 w-3.5 text-sky-600 animate-pulse" />
-          <span>PostGIS Geofence Radar & Proximity Audit</span>
+          <span>Visit Location Check</span>
         </div>
         <div className="flex items-center gap-1.5">
           {isVerified ? (
@@ -234,7 +239,8 @@ export const GeofenceVerificationMap: React.FC<GeofenceVerificationMapProps> = (
             {hasMrCoordinates ? `${mrLat?.toFixed(4)}, ${mrLng?.toFixed(4)}` : "Awaiting Verification"}
           </span>
           <span className="text-slate-500 block text-[10px]">
-            Accuracy: ~12m • PostGIS Radius: 200m
+            {typeof accuracyMeters === "number" && accuracyMeters > 0 ? `GPS accuracy ±${Math.round(accuracyMeters)} m • ` : ""}
+            Visit radius {radiusMeters} m
           </span>
         </div>
       </div>

@@ -379,7 +379,7 @@ export function SecondarySalesUploadModal({
               </label>
               <div className="relative">
                 <Building2 className="absolute left-3 top-2.5 h-4 w-4 text-slate-400 pointer-events-none" />
-                <select
+                <select aria-label="Target Stockist / Distributor"
                   value={selectedDistributorId}
                   onChange={(e) => setSelectedDistributorId(e.target.value)}
                   className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#FF6B00]"
@@ -685,7 +685,7 @@ export function SecondarySalesUploadModal({
                           )}
                         </td>
                         <td className="p-2.5">
-                          <select
+                          <select aria-label="Product filter"
                             value={row.selectedProductId}
                             disabled={row.synced}
                             onChange={(e) => handleProductSelectionChange(row, e.target.value)}

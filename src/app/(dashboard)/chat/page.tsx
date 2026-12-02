@@ -592,7 +592,7 @@ export default function ChatPage() {
                 </span>
               </div>
               <div className="relative">
-                <select
+                <select aria-label="Tenant org filter"
                   value={selectedTenantOrgId}
                   onChange={(e) => setSelectedTenantOrgId(e.target.value)}
                   className="w-full pl-2.5 pr-8 py-1.5 text-xs rounded-lg bg-white dark:bg-[#1E1E1E] border border-orange-200 dark:border-orange-900/50 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF6B00] cursor-pointer"
@@ -783,7 +783,7 @@ export default function ChatPage() {
               <button
                 onClick={() => setSelectedConversationId(null)}
                 className="md:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
+               aria-label="Back to conversations">
                 <ArrowLeft className="w-5 h-5" />
               </button>
 
@@ -974,7 +974,7 @@ export default function ChatPage() {
                     ? "bg-[#FF6B00] hover:bg-[#e66000] text-white active:scale-95"
                     : "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
                 )}
-              >
+               aria-label="Send message">
                 <Send className="w-4 h-4" />
               </button>
             </form>
@@ -1035,7 +1035,7 @@ export default function ChatPage() {
                   setIsGroupMode(false);
                 }}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-              >
+               aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1217,7 +1217,7 @@ export default function ChatPage() {
               <button
                 onClick={() => setIsAnnouncementModalOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-              >
+               aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1230,7 +1230,7 @@ export default function ChatPage() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Target Organization / Scope
                   </label>
-                  <select
+                  <select aria-label="Target Organization / Scope"
                     value={announcementTargetOrgId}
                     onChange={(e) => setAnnouncementTargetOrgId(e.target.value)}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5E1D9] dark:border-[#333333] bg-slate-50 dark:bg-[#252525] text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:border-[#FF6B00]"

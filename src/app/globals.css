@@ -336,3 +336,50 @@ body {
   animation: shimmer-border 6s ease infinite;
 }
 
+
+/* ---------------------------------------------------------------------------
+ * Base polish (applies app-wide; Tailwind utilities on an element still win)
+ * ------------------------------------------------------------------------- */
+@layer base {
+  /* Visible keyboard focus everywhere, in the brand colour */
+  :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #ff6b00;
+    outline-offset: 2px;
+  }
+
+  :where(button, [role="button"], select, input[type="checkbox"], input[type="radio"]):disabled {
+    cursor: not-allowed;
+  }
+
+  /* Numbers in tables line up column-wise */
+  :where(td, th) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Firefox scrollbars match the WebKit styling */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  .dark * {
+    scrollbar-color: #475569 transparent;
+  }
+
+  /* Comfortable defaults for form fields that don't set their own */
+  :where(input, select, textarea)::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+  }
+}
+
+/* Respect the OS "reduce motion" accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -46,7 +46,7 @@ export const SampleMrInventoryTab: React.FC<SampleMrInventoryTabProps> = ({
             <label className="text-xs font-semibold text-muted-foreground block mb-1">
               Select Medical Representative:
             </label>
-            <select
+            <select aria-label="Select Medical Representative"
               value={selectedMrId}
               onChange={(e) => setSelectedMrId(e.target.value)}
               className="w-full h-9 text-xs rounded-md border border-input bg-background px-3"

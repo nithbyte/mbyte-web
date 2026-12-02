@@ -312,7 +312,7 @@ export default function SurveysPage() {
               <label className="text-xs font-medium text-foreground block mb-1">
                 Link to Campaign (Optional)
               </label>
-              <select
+              <select aria-label="Link to Campaign (Optional)"
                 value={campaignId}
                 onChange={(e) => setCampaignId(e.target.value)}
                 className="w-full text-sm bg-background border border-input rounded-md px-3 py-2"
@@ -364,7 +364,7 @@ export default function SurveysPage() {
                       }}
                     />
                     <div className="grid grid-cols-2 gap-2">
-                      <select
+                      <select aria-label="Question type filter"
                         value={q.questionType}
                         onChange={(e) => {
                           const updated = [...questions];

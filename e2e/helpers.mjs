@@ -19,8 +19,8 @@ export const CREDS = {
     email: process.env.E2E_SUPERADMIN_EMAIL || 'superadmin@mbyte.app',
     password: process.env.E2E_SUPERADMIN_PASSWORD || E2E_PASSWORD,
   },
-  ADMIN: { email: process.env.E2E_ADMIN_EMAIL || 'mathu@koveldesigns.com', password: E2E_PASSWORD },
-  MR: { email: process.env.E2E_MR_EMAIL || 'durga@koveldesigns.com', password: E2E_PASSWORD },
+  ADMIN: { email: process.env.E2E_ADMIN_EMAIL || 'mathu@koveldesigns.com', password: process.env.E2E_ADMIN_PASSWORD || E2E_PASSWORD },
+  MR: { email: process.env.E2E_MR_EMAIL || 'durga@koveldesigns.com', password: process.env.E2E_MR_PASSWORD || E2E_PASSWORD },
 };
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

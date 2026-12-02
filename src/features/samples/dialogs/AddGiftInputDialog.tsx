@@ -91,7 +91,7 @@ export const AddGiftInputDialog: React.FC<AddGiftInputDialogProps> = ({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-foreground mb-1 block">Gift Category *</label>
-            <select
+            <select aria-label="Gift Category"
               value={giftForm.giftType}
               onChange={(e) => setGiftForm({ ...giftForm, giftType: e.target.value })}
               className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"

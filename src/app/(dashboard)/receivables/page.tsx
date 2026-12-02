@@ -393,7 +393,7 @@ export default function ReceivablesPage() {
           </div>
 
           {activeTab === "invoices" && (
-            <select
+            <select aria-label="Status filter"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               className="h-9 px-3 text-sm rounded-md border border-input bg-background"

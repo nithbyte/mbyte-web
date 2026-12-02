@@ -76,6 +76,9 @@ export interface Visit {
   distanceMeters?: number;
   verifiedDistance?: number;
   distanceFromRegisteredMeters?: number;
+  /** Registered location of the doctor/chemist (not the rep). */
+  customerLatitude?: number | null;
+  customerLongitude?: number | null;
   verifiedLatitude?: number;
   verifiedLongitude?: number;
   latitude?: number;

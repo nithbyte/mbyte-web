@@ -310,7 +310,7 @@ export default function TerritoriesPage() {
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Total Authorized Territories
           </span>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{totalTerritories}</span>
             <span className="text-xs text-sky-600 font-semibold">Active Hubs</span>
           </div>
@@ -320,7 +320,7 @@ export default function TerritoriesPage() {
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Assigned Field Personnel
           </span>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
               {totalAssignedMRs} MRs
             </span>
@@ -332,7 +332,7 @@ export default function TerritoriesPage() {
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Unassigned Personnel
           </span>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-2xl font-bold text-amber-600 dark:text-amber-400">
               {unassignedMRs} Reps
             </span>
@@ -344,7 +344,7 @@ export default function TerritoriesPage() {
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Territory Authority
           </span>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-lg font-bold text-slate-900 dark:text-slate-100">Company Admin</span>
             <span className="text-xs text-slate-500 font-medium">Exclusive Governance</span>
           </div>
@@ -387,7 +387,7 @@ export default function TerritoriesPage() {
             </div>
 
             <div>
-              <select
+              <select aria-label="Zone filter"
                 value={zoneFilter}
                 onChange={(e) => setZoneFilter(e.target.value)}
                 className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 font-medium"
@@ -625,7 +625,7 @@ export default function TerritoriesPage() {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Zone
                 </label>
-                <select
+                <select aria-label="Zone"
                   value={form.zone}
                   onChange={(e) => setForm({ ...form, zone: e.target.value })}
                   className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -756,7 +756,7 @@ export default function TerritoriesPage() {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Zone
                 </label>
-                <select
+                <select aria-label="Zone"
                   value={editForm.zone}
                   onChange={(e) => setEditForm({ ...editForm, zone: e.target.value })}
                   className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -931,7 +931,7 @@ export default function TerritoriesPage() {
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Select Field Representative *
             </label>
-            <select
+            <select aria-label="Select Field Representative"
               required
               value={selectedMRId}
               onChange={(e) => setSelectedMRId(e.target.value)}

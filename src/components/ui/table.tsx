@@ -73,7 +73,7 @@ const TableHead = React.forwardRef<
     ref={ref}
     scope={scope}
     className={cn(
-      "h-10 px-4 text-left align-middle text-xs font-semibold uppercase tracking-wider text-slate-600 [&:has([role=checkbox])]:pr-0 dark:text-slate-300",
+      "h-10 whitespace-nowrap px-4 text-left align-middle text-xs font-semibold uppercase tracking-wider text-slate-600 [&:has([role=checkbox])]:pr-0 dark:text-slate-300",
       className
     )}
     {...props}

@@ -616,46 +616,46 @@ export default function FieldForcePage() {
       {/* Quick Summary Strip */}
       {canonicalRole === "SUPER_ADMIN" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Company Personnel
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{totalTenantPersonnel}</span>
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{totalTenantPersonnel}</span>
               <span className="text-xs text-slate-500 font-medium">Across all tenants</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Active Tenant Companies
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-sky-600 dark:text-sky-400">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-sky-600 dark:text-sky-400">
                 {totalTenantOrgs}
               </span>
               <span className="text-xs text-sky-600 font-medium">Organizations</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Company Administrators
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
                 {totalCompanyAdmins}
               </span>
               <span className="text-xs text-emerald-600 font-medium">Territory Authorities</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Field Staff & Managers
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">
                 {totalFieldStaff}
               </span>
               <span className="text-xs text-indigo-500 font-medium">MRs & Managers</span>
@@ -664,45 +664,45 @@ export default function FieldForcePage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Field Force
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{totalReps}</span>
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{totalReps}</span>
               <span className="text-xs text-emerald-600 font-semibold">{inFieldReps} In-Clinic Now</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Commercial Orders Booked
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                 {formatCurrency(totalBookedValue)}
               </span>
               <span className="text-xs text-slate-500 font-medium">Month to Date</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Below Quota Run-Rate
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-rose-600 dark:text-rose-400">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
                 {belowTargetCount} MRs
               </span>
               <span className="text-xs text-rose-500 font-medium">Needs Attention</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.1)] transition-all dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05),inset_0_1.5px_1px_rgba(255,255,255,0.95)] transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Coverage Territories
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <span suppressHydrationWarning className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                 {territories?.length ?? 0}
               </span>
@@ -749,7 +749,7 @@ export default function FieldForcePage() {
               <>
                 {/* Organization Filter for Super Admin */}
                 <div className="md:col-span-2">
-                  <select
+                  <select aria-label="Org filter"
                     value={selectedOrgId}
                     onChange={(e) => setSelectedOrgId(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -765,7 +765,7 @@ export default function FieldForcePage() {
 
                 {/* Status Filter */}
                 <div className="md:col-span-2">
-                  <select
+                  <select aria-label="Status filter"
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -780,7 +780,7 @@ export default function FieldForcePage() {
               <>
                 {/* Territory Filter */}
                 <div>
-                  <select
+                  <select aria-label="Territory filter"
                     value={territoryId}
                     onChange={(e) => setTerritoryId(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -796,7 +796,7 @@ export default function FieldForcePage() {
 
                 {/* Manager Filter */}
                 <div>
-                  <select
+                  <select aria-label="Manager filter"
                     value={managerId}
                     onChange={(e) => setManagerId(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -812,7 +812,7 @@ export default function FieldForcePage() {
 
                 {/* Status Filter */}
                 <div>
-                  <select
+                  <select aria-label="Status filter"
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
                     className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -827,7 +827,7 @@ export default function FieldForcePage() {
 
                 {/* Performance Filter */}
                 <div>
-                  <select
+                  <select aria-label="Performance filter"
                     value={performance}
                     onChange={(e) =>
                       setPerformance(e.target.value as "ALL" | "ON_TRACK" | "BELOW_TARGET" | "AHEAD")
@@ -1222,15 +1222,14 @@ export default function FieldForcePage() {
                               </Button>
                             </>
                           )}
-                          <Link href={`/field-force/${mr.id}`}>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-7 w-7 p-0 hover:bg-sky-50 hover:text-sky-700 dark:hover:bg-slate-800"
-                              title="View Personnel Profile & Details"
-                            >
-                              <ArrowRight className="h-3.5 w-3.5" />
-                            </Button>
+                          {/* A single link (a <button> inside <a> is invalid and unnamed for screen readers) */}
+                          <Link
+                            href={`/field-force/${mr.id}`}
+                            title="View profile & details"
+                            aria-label={`View profile of ${mr.name}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E1D9] bg-white text-slate-700 shadow-xs transition-colors hover:bg-sky-50 hover:text-sky-700 dark:border-[#333333] dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
+                          >
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
                         </div>
                       </TableCell>
@@ -1277,7 +1276,7 @@ export default function FieldForcePage() {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Target Company Organization *
                 </label>
-                <select
+                <select aria-label="Target Company Organization"
                   required
                   value={userForm.organizationId}
                   onChange={(e) => setUserForm({ ...userForm, organizationId: e.target.value })}
@@ -1352,7 +1351,7 @@ export default function FieldForcePage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 System Role *
               </label>
-              <select
+              <select aria-label="System Role"
                 required
                 value={userForm.role}
                 onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
@@ -1403,7 +1402,7 @@ export default function FieldForcePage() {
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Assigned Territory
                   </label>
-                  <select
+                  <select aria-label="Assigned Territory"
                     value={userForm.territoryId}
                     onChange={(e) => setUserForm({ ...userForm, territoryId: e.target.value })}
                     className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1421,7 +1420,7 @@ export default function FieldForcePage() {
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Reporting Manager
                   </label>
-                  <select
+                  <select aria-label="Reporting Manager"
                     value={userForm.managerId}
                     onChange={(e) => setUserForm({ ...userForm, managerId: e.target.value })}
                     className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -1604,7 +1603,7 @@ export default function FieldForcePage() {
             </label>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <div className="flex-1 min-w-0 w-full">
-                <select
+                <select aria-label="Add Authorized Territory"
                   value={additionalTerritoryId}
                   onChange={(e) => setAdditionalTerritoryId(e.target.value)}
                   className="h-9 w-full max-w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 font-semibold truncate"
@@ -1644,7 +1643,7 @@ export default function FieldForcePage() {
               </label>
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
-                  <select
+                  <select aria-label="Reporting Manager"
                     value={targetManagerId}
                     onChange={(e) => setTargetManagerId(e.target.value)}
                     className="h-9 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 font-semibold truncate"
@@ -1793,7 +1792,7 @@ export default function FieldForcePage() {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Zone
                 </label>
-                <select
+                <select aria-label="Zone"
                   value={territoryForm.zone}
                   onChange={(e) => setTerritoryForm({ ...territoryForm, zone: e.target.value })}
                   className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"

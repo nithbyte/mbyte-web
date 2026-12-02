@@ -375,7 +375,7 @@ export default function CompaniesPage() {
               200m
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              PostGIS authoritative radius
+              Default visit check-in radius
             </p>
           </div>
         </div>
@@ -397,7 +397,7 @@ export default function CompaniesPage() {
         <div className="flex items-center gap-2">
           <Filter className="h-4 w-4 text-slate-400 shrink-0" />
           <span className="text-xs text-slate-500">Status:</span>
-          <select
+          <select aria-label="Status filter"
             value={statusFilter}
             onChange={(e: any) => setStatusFilter(e.target.value)}
             className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500"
@@ -719,7 +719,7 @@ export default function CompaniesPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Default Currency
               </label>
-              <select
+              <select aria-label="Default Currency"
                 value={createForm.currency}
                 onChange={(e) =>
                   setCreateForm({ ...createForm, currency: e.target.value })
@@ -852,7 +852,7 @@ export default function CompaniesPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Account Status
               </label>
-              <select
+              <select aria-label="Account Status"
                 value={editForm.isActive ? "ACTIVE" : "INACTIVE"}
                 onChange={(e) =>
                   setEditForm({ ...editForm, isActive: e.target.value === "ACTIVE" })

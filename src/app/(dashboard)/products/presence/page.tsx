@@ -402,7 +402,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Product Formulation
               </label>
-              <select
+              <select aria-label="Product Formulation"
                 value={selectedProduct}
                 onChange={(e) => setSelectedProduct(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -421,7 +421,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Territory Zone
               </label>
-              <select
+              <select aria-label="Territory Zone"
                 value={selectedTerritory}
                 onChange={(e) => setSelectedTerritory(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -440,7 +440,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Field Representative
               </label>
-              <select
+              <select aria-label="Field Representative"
                 value={selectedMR}
                 onChange={(e) => setSelectedMR(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -459,7 +459,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Chemist / Pharmacy
               </label>
-              <select
+              <select aria-label="Chemist / Pharmacy"
                 value={selectedCustomer}
                 onChange={(e) => setSelectedCustomer(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -478,7 +478,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Audit Date
               </label>
-              <select
+              <select aria-label="Audit Date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -497,7 +497,7 @@ export default function ProductPresencePage() {
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Shelf Status
               </label>
-              <select
+              <select aria-label="Shelf Status"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
                 className="w-full h-8 px-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"

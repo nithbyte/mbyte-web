@@ -61,7 +61,7 @@ export const ResolveDiscrepancyDialog: React.FC<ResolveDiscrepancyDialogProps> =
 
           <div>
             <label className="text-xs font-semibold text-foreground mb-1 block">Resolution Action *</label>
-            <select
+            <select aria-label="Resolution Action"
               value={resolveForm.action}
               onChange={(e) => setResolveForm({ ...resolveForm, action: e.target.value as any })}
               className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"

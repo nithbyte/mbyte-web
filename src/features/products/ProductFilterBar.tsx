@@ -51,7 +51,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
           <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
             Therapeutic Category
           </label>
-          <select
+          <select aria-label="Therapeutic Category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -71,7 +71,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
             <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
               Market Status
             </label>
-            <select
+            <select aria-label="Market Status"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"

@@ -42,36 +42,36 @@ export function MetricCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06),inset_0_1.5px_1px_0_rgba(255,255,255,0.95)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,0,0,0.12),inset_0_1.5px_1px_0_rgba(255,255,255,1)] hover:-translate-y-1 hover:border-white dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] group cursor-pointer",
+        "relative overflow-hidden rounded-2xl border border-white/80 bg-white/65 backdrop-blur-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06),inset_0_1.5px_1px_0_rgba(255,255,255,0.95)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.09),inset_0_1.5px_1px_0_rgba(255,255,255,1)] dark:border-white/10 dark:bg-[#161D2F]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] group min-w-0",
         className
       )}
     >
-      <div className="flex items-start justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <p className="text-[11px] font-semibold uppercase leading-snug tracking-wider text-slate-500 dark:text-slate-400">
             {title}
           </p>
-          <div className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <div className="whitespace-nowrap text-2xl font-bold leading-tight tracking-tight tabular-nums text-slate-900 dark:text-slate-50">
             {value}
           </div>
         </div>
 
         <div
           className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-2xl border border-white/60 dark:border-white/10 backdrop-blur-xl shadow-xs transition-transform duration-300 group-hover:scale-110",
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/60 dark:border-white/10 backdrop-blur-xl shadow-xs transition-transform duration-300 group-hover:scale-110",
             colorMap[iconColor]
           )}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
       </div>
 
       {(trend || description) && (
-        <div className="mt-3 flex items-center gap-2 text-xs">
+        <p className="mt-3 text-xs leading-relaxed">
           {trend && (
             <span
               className={cn(
-                "inline-flex items-center font-semibold",
+                "mr-1.5 font-semibold",
                 trend.isPositive !== false
                   ? "text-emerald-600 dark:text-emerald-400"
                   : "text-rose-600 dark:text-rose-400"
@@ -85,7 +85,7 @@ export function MetricCard({
               {description}
             </span>
           )}
-        </div>
+        </p>
       )}
 
       {progress && (
@@ -98,7 +98,7 @@ export function MetricCard({
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-sky-600 transition-all duration-500 dark:bg-sky-500"
+              className="h-full rounded-full bg-[#FF6B00] transition-all duration-500"
               style={{ width: `${Math.min(100, Math.max(0, progress.value))}%` }}
             />
           </div>

@@ -340,7 +340,7 @@ export default function DistributorsPage() {
             <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
               Territory Zone
             </label>
-            <select
+            <select aria-label="Territory Zone"
               value={territoryId}
               onChange={(e) => setTerritoryId(e.target.value)}
               className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -634,7 +634,7 @@ export default function DistributorsPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Territory *
               </label>
-              <select
+              <select aria-label="Territory"
                 value={formState.territoryId}
                 onChange={(e) => setFormState({ ...formState, territoryId: e.target.value })}
                 className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200"
@@ -804,7 +804,7 @@ export default function DistributorsPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Territory *
               </label>
-              <select
+              <select aria-label="Territory"
                 value={formState.territoryId}
                 onChange={(e) => setFormState({ ...formState, territoryId: e.target.value })}
                 className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200"

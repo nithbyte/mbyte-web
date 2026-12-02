@@ -101,6 +101,10 @@ export async function runFlow01() {
     // 3. Companies page (/companies)
     await page.goto(`${URLS.ADMIN}/companies`, { waitUntil: 'domcontentloaded' });
     await waitForIdle(page, 900);
+    // Wait for the tenant table to load instead of reading the page after a fixed delay.
+    await page
+      .waitForFunction((name) => document.body.innerText.toLowerCase().includes(name.toLowerCase()), FIXTURE.company, { timeout: 15000 })
+      .catch(() => {});
     const companiesText = await page.evaluate(() => document.body.innerText);
     assert(FIXTURE_RE.company.test(companiesText), 'Expected koveldesigns company on /companies page');
 
