@@ -47,7 +47,7 @@ export async function runFlow13() {
     }
 
     // 3. Open first Visit Details card if a visit exists today
-    const visitTrigger = page.getByText(/View Details|Visit Details|COMPLETED|IN PROGRESS|PLANNED/i).first();
+    const visitTrigger = page.getByText(/^(View Details|Visit Details)$/i).filter({ visible: true }).first();
     if (await visitTrigger.isVisible().catch(() => false)) {
       await visitTrigger.click();
       await waitForIdle(page, 800);

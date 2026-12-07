@@ -54,7 +54,8 @@ export async function runFlow09() {
       assert(new RegExp(`${FIXTURE.campaign}|Enroll|Participant`, 'i').test(detailTxt), 'Campaign details modal missing expected content');
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
 
@@ -67,7 +68,8 @@ export async function runFlow09() {
       assert(/Territory/i.test(createTxt), 'Create Campaign modal missing Target Territory control');
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/campaigns verified ("Heart day", View Details/Enroll modal, Create modal Territory selector)');

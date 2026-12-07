@@ -68,6 +68,11 @@ interface RawPresenceItem {
   checkedAt: string;
 }
 
+// Tenant KPIs (visits/orders/collections/targets) need an organization; a platform admin's cross-tenant MR list has none.
+async function isPlatformAdmin(): Promise<boolean> {
+  return (await authService.getCurrentUser().catch(() => null))?.role === "SUPER_ADMIN";
+}
+
 export const fieldForceService = {
   async getFieldForce(territoryId?: string): Promise<MRPerformanceSummary[]> {
     try {
@@ -76,11 +81,13 @@ export const fieldForceService = {
       });
       const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : null);
       if (list !== null) {
-        const [visits, orders, collections] = await Promise.all([
-          visitService.getVisits({ limit: 200 }),
-          orderService.getOrders({ limit: 200 }),
-          collectionService.getCollections({ limit: 100 }),
-        ]);
+        const [visits, orders, collections] = (await isPlatformAdmin())
+          ? [[], [], []]
+          : await Promise.all([
+              visitService.getVisits({ limit: 200 }),
+              orderService.getOrders({ limit: 200 }),
+              collectionService.getCollections({ limit: 100 }),
+            ]);
 
         const summaries: MRPerformanceSummary[] = list.map((mr: any) => {
           const mrName = mr.user
@@ -241,12 +248,14 @@ export const fieldForceService = {
           list = list.filter((mr: any) => !mr.organizationId || isOrgMatch(mr.organizationId, filters.organizationId!));
         }
 
-        const [rawTargets, visits, orders, collections] = await Promise.all([
-          apiClient.get<any>("/targets", { params: { limit: 100 } }).catch(() => []),
-          visitService.getVisits({ limit: 200 }),
-          orderService.getOrders({ limit: 200 }),
-          collectionService.getCollections({ limit: 100 }),
-        ]);
+        const [rawTargets, visits, orders, collections] = (await isPlatformAdmin())
+          ? [[], [], [], []]
+          : await Promise.all([
+              apiClient.get<any>("/targets", { params: { limit: 100 } }).catch(() => []),
+              visitService.getVisits({ limit: 200 }),
+              orderService.getOrders({ limit: 200 }),
+              collectionService.getCollections({ limit: 100 }),
+            ]);
 
         const targetsList = Array.isArray(rawTargets) ? rawTargets : (Array.isArray(rawTargets?.items) ? rawTargets.items : (rawTargets?.data || []));
 

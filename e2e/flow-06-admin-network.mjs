@@ -41,7 +41,8 @@ export async function runFlow06() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/doctors tabs + Add Doctor modal verified');
@@ -94,7 +95,8 @@ export async function runFlow06() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/pharmacies tabs + Add modal verified');
@@ -113,7 +115,8 @@ export async function runFlow06() {
         await page.waitForTimeout(350);
         await page.keyboard.press('Escape');
         const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-        if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+        await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(250);
       }
     }

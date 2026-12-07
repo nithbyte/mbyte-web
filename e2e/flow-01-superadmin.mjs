@@ -116,9 +116,12 @@ export async function runFlow01() {
       const modalVisible = await page.locator('input[placeholder*="Company" i], input[name*="name" i], form input').first().isVisible().catch(() => false);
       assert(modalVisible, 'Add Company modal did not render inputs');
       await page.keyboard.press('Escape');
+      // Escape usually closes it; let the exit animation finish before falling back to Cancel.
+      await page.waitForTimeout(500);
       const closeBtn = page.locator('button:has-text("Cancel"), button[aria-label="Close"]').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
-      await page.waitForTimeout(250);
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(500);
+      assert(!(await closeBtn.isVisible().catch(() => false)), 'Add Company modal did not close');
       stepLog(FLOW, '/companies rendered koveldesigns + Add Company modal opens/closes cleanly');
     } else {
       stepLog(FLOW, '/companies rendered koveldesigns cleanly');

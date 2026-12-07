@@ -15,7 +15,7 @@ const FLOW = 'FLOW-02-ADMIN-OVERVIEW-HEADER';
 
 export async function runFlow02() {
   const browser = await launchBrowser();
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 900 } }); // Yesterday shortcut is 2xl-only (>=1536px)
   const page = await context.newPage();
   const mon = attachMonitors(page);
 

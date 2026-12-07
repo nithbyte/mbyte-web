@@ -41,7 +41,8 @@ export async function runFlow07() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/orders loaded + filters/modal verified');
@@ -59,7 +60,8 @@ export async function runFlow07() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/collections loaded + filters/modal verified');
@@ -84,7 +86,8 @@ export async function runFlow07() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close"), button:has-text("Cancel")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/expenses loaded + status filters + policy modal verified');

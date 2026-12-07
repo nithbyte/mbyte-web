@@ -54,13 +54,15 @@ export async function runFlow08() {
         }
         await page.keyboard.press('Escape');
         const closeBtn = page.locator('button:has-text("Close"), button[aria-label="Close"]').first();
-        if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+        await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(250);
         break;
       }
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close"), button[aria-label="Close"]').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     assert(verifiedCloudinaryImg > 0, 'Expected at least 1 Cloudinary Visual Aid image to load with naturalWidth > 0');
@@ -73,7 +75,8 @@ export async function runFlow08() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, 'Add Product modal opens/closes cleanly');

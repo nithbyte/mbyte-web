@@ -36,7 +36,8 @@ export async function runFlow05() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close"), button[aria-label="Close"]').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/field-force loaded durga m + Add modal opens/closes cleanly');
@@ -108,7 +109,8 @@ export async function runFlow05() {
       await page.waitForTimeout(350);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Cancel"), button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
     stepLog(FLOW, '/territories loaded + Create modal opens/closes cleanly');

@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "npx tsx scripts/test-services.ts",
     "test:e2e": "node e2e/run-all.mjs",
-    "test:unit": "npx tsx --test scripts/test-unit.ts"
+    "test:unit": "npx tsx --test scripts/test-unit.ts",
+    "test:rbac": "node e2e/rbac-matrix.mjs",
+    "test:roles": "node e2e/role-crawl.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.1",

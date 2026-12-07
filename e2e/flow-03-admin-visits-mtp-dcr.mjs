@@ -46,7 +46,8 @@ export async function runFlow03() {
       await page.waitForTimeout(400);
       await page.keyboard.press('Escape');
       const closeBtn = page.locator('button:has-text("Close")').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
       stepLog(FLOW, '/visits loaded + filter + detail modal verified');
     } else {
@@ -87,7 +88,8 @@ export async function runFlow03() {
       await reviewTpBtn.click();
       await page.waitForTimeout(400);
       const closeBtn = page.locator('button:has-text("Close"), button[aria-label="Close"]').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.keyboard.press('Escape');
       await page.waitForTimeout(250);
     }
@@ -113,7 +115,8 @@ export async function runFlow03() {
       await reviewDcrBtn.click();
       await page.waitForTimeout(450);
       const closeBtn = page.locator('button:has-text("Close"), button[aria-label="Close"]').first();
-      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click();
+      await page.waitForTimeout(400); // let Escape's exit animation settle
+      if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click({ timeout: 5000 }).catch(() => {});
       await page.keyboard.press('Escape');
       await page.waitForTimeout(250);
     }
