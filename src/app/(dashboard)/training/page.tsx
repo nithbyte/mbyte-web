@@ -144,13 +144,23 @@ export default function TrainingPage() {
   const handleAddQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedModule || !qText) return;
+    const filledOptions = qOptions.filter((o) => o.optionText.trim().length > 0);
+    // Pressing Enter in the question box submits the form: don't save a question nobody can answer.
+    if (filledOptions.length < 2) {
+      alert("Enter at least 2 answer options before saving the question.");
+      return;
+    }
+    if (!filledOptions.some((o) => o.isCorrect)) {
+      alert("Tick the correct answer option before saving the question.");
+      return;
+    }
     try {
       await trainingService.addQuestion(selectedModule.id, {
         questionText: qText,
         questionType: qType,
         points: Number(qPoints),
         explanation: qExplanation,
-        options: qOptions.filter((o) => o.optionText.trim().length > 0),
+        options: filledOptions,
       });
       setAddQuestionModalOpen(false);
       setQText("");
@@ -461,8 +471,29 @@ export default function TrainingPage() {
                   <div key={q.id} className="p-3 border rounded text-xs space-y-2 bg-muted/20">
                     <div className="flex items-center justify-between font-semibold">
                       <span>Q{qIdx + 1}: {q.questionText}</span>
-                      <span className="text-muted-foreground">({q.points} pts)</span>
+                      <span className="flex items-center gap-2 text-muted-foreground">
+                        ({q.points} pts)
+                        <button
+                          type="button"
+                          className="text-red-600 hover:underline font-normal"
+                          onClick={async () => {
+                            if (!confirm(`Delete question "${q.questionText}"?`)) return;
+                            try {
+                              await trainingService.deleteQuestion(selectedModule.id, q.id);
+                              setSelectedModule(await trainingService.getModuleById(selectedModule.id));
+                              await loadData();
+                            } catch (err: any) {
+                              alert(err.message || "Failed to delete question");
+                            }
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </span>
                     </div>
+                    {(!q.options || q.options.length === 0) && (
+                      <div className="text-red-600">No answer options: hidden from MRs. Delete it and add it again.</div>
+                    )}
                     <div className="space-y-1 pl-2">
                       {q.options?.map((opt, oIdx) => (
                         <div key={opt.id || oIdx} className="flex items-center space-x-2">
