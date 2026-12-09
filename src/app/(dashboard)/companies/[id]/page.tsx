@@ -324,6 +324,7 @@ export default function TenantDetailsPage() {
         userId: passwordModalUser.id,
         mrId: passwordModalUser.medicalRepresentative?.id,
         password: newPassword,
+        organizationId: orgId || passwordModalUser.organizationId,
       });
       setPasswordSuccess(
         `Password updated successfully for ${passwordModalUser.firstName} ${passwordModalUser.lastName}. The user will be required to log in with this new password.`
@@ -406,6 +407,7 @@ export default function TenantDetailsPage() {
       await updateStatusMutation.mutateAsync({
         userId: user.id,
         status: nextStatus,
+        organizationId: orgId || user.organizationId,
       });
       refetchUsers();
     } catch (err: any) {
@@ -417,7 +419,10 @@ export default function TenantDetailsPage() {
     if (!deleteModalUser) return;
     setDeleteError(null);
     try {
-      await deleteUserMutation.mutateAsync(deleteModalUser.id);
+      await deleteUserMutation.mutateAsync({
+        userId: deleteModalUser.id,
+        organizationId: orgId || deleteModalUser.organizationId,
+      });
       setDeleteModalUser(null);
       refetchUsers();
     } catch (err: any) {

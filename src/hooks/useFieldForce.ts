@@ -151,8 +151,15 @@ export function useChangeRole() {
 export function useUpdateUserStatus() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ userId, status }: { userId: string; status: "ACTIVE" | "INACTIVE" | "SUSPENDED" }) =>
-      fieldForceService.updateUserStatus(userId, status),
+    mutationFn: ({
+      userId,
+      status,
+      organizationId,
+    }: {
+      userId: string;
+      status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+      organizationId?: string;
+    }) => fieldForceService.updateUserStatus(userId, status, organizationId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["users"] });
       queryClient.invalidateQueries({ queryKey: ["mr-list"] });
@@ -166,7 +173,7 @@ export function useUpdateUserStatus() {
 export function useResetPassword() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (params: { mrId?: string; userId?: string; password: string }) =>
+    mutationFn: (params: { mrId?: string; userId?: string; password: string; organizationId?: string }) =>
       fieldForceService.resetPassword(params),
     onSuccess: (_, vars) => {
       queryClient.invalidateQueries({ queryKey: ["users"] });
@@ -181,7 +188,10 @@ export function useResetPassword() {
 export function useDeleteUser() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (userId: string) => fieldForceService.deleteUser(userId),
+    mutationFn: (params: string | { userId: string; organizationId?: string }) =>
+      typeof params === "string"
+        ? fieldForceService.deleteUser(params)
+        : fieldForceService.deleteUser(params.userId, params.organizationId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["users"] });
       queryClient.invalidateQueries({ queryKey: ["mr-list"] });

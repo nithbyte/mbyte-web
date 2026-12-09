@@ -1037,9 +1037,10 @@ export const fieldForceService = {
     }
   },
 
-  async updateUserStatus(userId: string, status: "ACTIVE" | "INACTIVE" | "SUSPENDED"): Promise<any> {
+  async updateUserStatus(userId: string, status: "ACTIVE" | "INACTIVE" | "SUSPENDED", organizationId?: string): Promise<any> {
     try {
-      return await apiClient.patch<any>(`/users/${userId}/status`, { status });
+      const query = organizationId ? `?organizationId=${encodeURIComponent(organizationId)}` : "";
+      return await apiClient.patch<any>(`/users/${userId}/status${query}`, { status });
     } catch (err: any) {
       if (!isMockFallbackAllowed()) {
         throw err;
@@ -1057,16 +1058,17 @@ export const fieldForceService = {
     }
   },
 
-  async resetPassword(params: { mrId?: string; userId?: string; password: string }): Promise<any> {
+  async resetPassword(params: { mrId?: string; userId?: string; password: string; organizationId?: string }): Promise<any> {
     const payload = { password: params.password };
     const targetId = params.userId || params.mrId;
     if (!targetId) throw new Error("Target user ID or MR ID is required");
+    const query = params.organizationId ? `?organizationId=${encodeURIComponent(params.organizationId)}` : "";
 
     try {
       if (params.userId) {
-        return await apiClient.patch<any>(`/users/${params.userId}/reset-password`, payload);
+        return await apiClient.patch<any>(`/users/${params.userId}/reset-password${query}`, payload);
       } else {
-        return await apiClient.patch<any>(`/mrs/${params.mrId}/reset-password`, payload);
+        return await apiClient.patch<any>(`/mrs/${params.mrId}/reset-password${query}`, payload);
       }
     } catch (err: any) {
       if (params.mrId && params.userId) {
@@ -1082,7 +1084,8 @@ export const fieldForceService = {
     }
   },
 
-  async deleteUser(userId: string): Promise<any> {
-    return await apiClient.delete<any>(`/users/${userId}`);
+  async deleteUser(userId: string, organizationId?: string): Promise<any> {
+    const query = organizationId ? `?organizationId=${encodeURIComponent(organizationId)}` : "";
+    return await apiClient.delete<any>(`/users/${userId}${query}`);
   },
 };
