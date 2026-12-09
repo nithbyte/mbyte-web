@@ -1081,4 +1081,8 @@ export const fieldForceService = {
       return { success: true, message: "Password updated successfully" };
     }
   },
+
+  async deleteUser(userId: string): Promise<any> {
+    return await apiClient.delete<any>(`/users/${userId}`);
+  },
 };

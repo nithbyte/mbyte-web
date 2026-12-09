@@ -51,6 +51,7 @@ import {
   SlidersHorizontal,
   RotateCcw,
   Globe,
+  Trash2,
 } from "lucide-react";
 import { chatService } from "@/services/chatService";
 import { AnnouncementItem } from "@/types/chat";
@@ -64,6 +65,7 @@ import {
   useUpdateUserFeatures,
   useResetPassword,
   useUpdateUserStatus,
+  useDeleteUser,
   useCreateUser,
 } from "@/hooks";
 import {
@@ -143,6 +145,7 @@ export default function TenantDetailsPage() {
   const updateFeaturesMutation = useUpdateTenantFeatures();
   const resetPasswordMutation = useResetPassword();
   const updateStatusMutation = useUpdateUserStatus();
+  const deleteUserMutation = useDeleteUser();
   const updateUserFeaturesMutation = useUpdateUserFeatures();
   const createUserMutation = useCreateUser();
 
@@ -181,6 +184,8 @@ export default function TenantDetailsPage() {
 
   // Password Reset Modal State
   const [passwordModalUser, setPasswordModalUser] = useState<any | null>(null);
+  const [deleteModalUser, setDeleteModalUser] = useState<any | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -405,6 +410,18 @@ export default function TenantDetailsPage() {
       refetchUsers();
     } catch (err: any) {
       alert(err?.message || "Failed to update user account status");
+    }
+  };
+
+  const handleConfirmDeleteUser = async () => {
+    if (!deleteModalUser) return;
+    setDeleteError(null);
+    try {
+      await deleteUserMutation.mutateAsync(deleteModalUser.id);
+      setDeleteModalUser(null);
+      refetchUsers();
+    } catch (err: any) {
+      setDeleteError(err?.message || "Failed to delete user");
     }
   };
 
@@ -874,6 +891,19 @@ export default function TenantDetailsPage() {
                               >
                                 <KeyRound className="h-3.5 w-3.5 text-orange-600" />
                                 <span>Change Password</span>
+                              </button>
+
+                              {/* Delete User Button */}
+                              <button
+                                onClick={() => {
+                                  setDeleteError(null);
+                                  setDeleteModalUser(u);
+                                }}
+                                title={`Delete ${u.firstName} ${u.lastName}`}
+                                className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/60 cursor-pointer transition-colors"
+                              >
+                                <Trash2 className="h-3.5 w-3.5 text-rose-600" />
+                                <span>Delete</span>
                               </button>
 
                               {/* Toggle Status Button */}
@@ -1356,6 +1386,71 @@ export default function TenantDetailsPage() {
               className="rounded-xl bg-[#FF6B00] hover:bg-[#E85E00] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
             >
               {resetPasswordMutation.isPending ? "Updating Password..." : "Update Password"}
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* MODAL: DELETE USER */}
+      <Modal
+        isOpen={Boolean(deleteModalUser)}
+        onClose={() => setDeleteModalUser(null)}
+        title={`Delete ${deleteModalUser?.firstName || ""} ${deleteModalUser?.lastName || ""}`}
+        description={`Remove this user account from ${org?.name || "this company"}`}
+        maxWidth="md"
+      >
+        <div className="space-y-4">
+          {deleteError && (
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-600 dark:text-rose-400 flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{deleteError}</span>
+            </div>
+          )}
+
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 space-y-1.5 text-xs">
+            <div className="flex justify-between">
+              <span className="text-slate-500">User:</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
+                {deleteModalUser?.firstName} {deleteModalUser?.lastName}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">Email:</span>
+              <span className="font-mono text-slate-900 dark:text-slate-100">
+                {deleteModalUser?.email}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">Company:</span>
+              <span className="font-medium text-slate-900 dark:text-slate-100">
+                {org?.name}
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/5 p-3 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" />
+            <p>
+              This archives the user account, immediately revokes all active mobile and web sessions, and removes them from this company&apos;s user list.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setDeleteModalUser(null)}
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-400 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmDeleteUser}
+              disabled={deleteUserMutation.isPending}
+              className="rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              {deleteUserMutation.isPending ? "Deleting User..." : "Delete User"}
             </button>
           </div>
         </div>
