@@ -163,4 +163,6 @@ export interface StockInwardInput {
   expiryDate?: string;
   notes?: string;
   mrId?: string;
+  /** ADD = stock received, REMOVE = damaged / expired / returned, SET = physical count. */
+  mode?: "ADD" | "REMOVE" | "SET";
 }

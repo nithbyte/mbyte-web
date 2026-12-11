@@ -31,6 +31,8 @@ import {
   useMRList,
 } from "@/hooks";
 import { formatCurrency, formatDate, formatOperatingDateDisplay } from "@/lib/utils";
+import { useQueryClient } from "@tanstack/react-query";
+import { collectionService } from "@/services/collectionService";
 import { useFilterStore } from "@/store";
 import {
   Receipt,
@@ -137,6 +139,30 @@ export default function CollectionsPage() {
   });
 
   const { data: activeCol, isLoading: colDetailLoading } = useCollectionDetail(selectedColId);
+  const queryClient = useQueryClient();
+  const [bounceReason, setBounceReason] = useState("");
+  const [bounceError, setBounceError] = useState("");
+  const [bouncing, setBouncing] = useState(false);
+  React.useEffect(() => {
+    setBounceReason("");
+    setBounceError("");
+  }, [selectedColId]);
+
+  const handleBounce = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeCol || !bounceReason.trim()) return;
+    if (!window.confirm(`Mark receipt ${activeCol.receiptNumber} as bounced? Payments it made against invoices will be reversed.`)) return;
+    setBouncing(true);
+    setBounceError("");
+    try {
+      await collectionService.markBounced(activeCol.id, bounceReason.trim());
+      await queryClient.invalidateQueries({ queryKey: ["collections"] });
+    } catch (err: any) {
+      setBounceError(err.response?.data?.error?.message || err.response?.data?.message || err.message || "Could not mark as bounced");
+    } finally {
+      setBouncing(false);
+    }
+  };
 
   const handleRefresh = () => {
     refetchCollections();
@@ -542,7 +568,11 @@ export default function CollectionsPage() {
                       <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                         {formatCurrency(col.amount)}
                       </div>
-                      <div className="text-[10px] text-slate-400">Reconciled</div>
+                      {col.bouncedAt ? (
+                        <Badge variant="destructive" className="text-[10px]">Bounced</Badge>
+                      ) : (
+                        <div className="text-[10px] text-slate-400">Reconciled</div>
+                      )}
                     </TableCell>
 
                     <TableCell className="text-center">
@@ -569,7 +599,7 @@ export default function CollectionsPage() {
         isOpen={Boolean(selectedColId)}
         onClose={() => setSelectedColId(null)}
         title={activeCol ? `Payment Voucher #${activeCol.receiptNumber}` : "Payment Details"}
-        description={activeCol ? `Reconciled on ${formatDate(activeCol.paymentDate)} • Mode: ${activeCol.paymentMode}` : ""}
+        description={activeCol ? `${activeCol.bouncedAt ? "Bounced" : "Reconciled"} • Paid ${formatDate(activeCol.paymentDate)} • Mode: ${activeCol.paymentMode}` : ""}
         maxWidth="md"
       >
         {colDetailLoading || !activeCol ? (
@@ -580,6 +610,16 @@ export default function CollectionsPage() {
         ) : (
           <div className="space-y-4 py-2 text-xs">
             {/* Highlighted Amount */}
+            {activeCol.bouncedAt ? (
+              <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-4 text-center">
+                <div className="text-[11px] font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wider">
+                  Payment Bounced (not realized)
+                </div>
+                <div className="text-3xl font-black text-rose-600 dark:text-rose-300 mt-1 line-through">
+                  {formatCurrency(activeCol.amount)}
+                </div>
+              </div>
+            ) : (
             <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-4 text-center">
               <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                 Amount Realized & Deposited
@@ -591,6 +631,7 @@ export default function CollectionsPage() {
                 <CheckCircle2 className="h-3.5 w-3.5" /> Reconciled into Corporate Ledger
               </div>
             </div>
+            )}
 
             {/* Customer & MR Information */}
             <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-2 bg-slate-50/50 dark:bg-slate-900/50">
@@ -641,6 +682,35 @@ export default function CollectionsPage() {
                 </span>
               </div>
             </div>
+
+            {activeCol.bouncedAt ? (
+              <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+                <div className="font-semibold">Bounced on {formatDate(activeCol.bouncedAt)}</div>
+                <div>{activeCol.bounceReason}</div>
+                <div className="text-[11px] mt-1">Payments from this receipt were reversed; the customer owes that amount again.</div>
+              </div>
+            ) : (
+              activeCol.paymentMode !== "CASH" && (
+                <form onSubmit={handleBounce} className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                  <label htmlFor="bounce-reason" className="text-slate-500 font-medium block">
+                    Cheque bounced or transfer failed?
+                  </label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="bounce-reason"
+                      placeholder="Reason, e.g. Insufficient funds"
+                      value={bounceReason}
+                      onChange={(e) => setBounceReason(e.target.value)}
+                      className="h-8 text-xs"
+                    />
+                    <Button type="submit" variant="destructive" size="sm" disabled={bouncing || !bounceReason.trim()}>
+                      {bouncing ? "Saving..." : "Mark Bounced"}
+                    </Button>
+                  </div>
+                  {bounceError && <p className="text-xs text-rose-600">{bounceError}</p>}
+                </form>
+              )
+            )}
 
             {/* Notes */}
             <div className="rounded-lg bg-slate-100 dark:bg-slate-800 p-3 text-slate-600 dark:text-slate-300">

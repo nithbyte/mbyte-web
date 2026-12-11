@@ -36,6 +36,7 @@ export interface Order {
   territoryName?: string;
   distributorId?: string;
   distributorName?: string;
+  stockWarnings?: Array<{ productId: string; productName: string; ordered: number; inStock: number; shortBy: number }>;
   items: OrderItem[];
   subtotalAmount?: number;
   discountAmount?: number;
@@ -74,6 +75,8 @@ export interface Collection {
   receiptImageUrl?: string | null;
   invoiceNumber?: string;
   createdAt: string;
+  bouncedAt?: string | null;
+  bounceReason?: string | null;
 }
 
 export interface OrderQueryParams {

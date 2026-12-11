@@ -1042,6 +1042,9 @@ export const reportService = {
     if (params.filters?.productId && params.filters.productId !== "ALL") {
       queryParams.productId = params.filters.productId;
     }
+    if (params.filters?.distributorId) {
+      queryParams.distributorId = params.filters.distributorId;
+    }
 
     let typeSlug = params.reportType.toLowerCase().replace(/_/g, "-");
     if (typeSlug === "sales") typeSlug = "orders";
@@ -1087,6 +1090,20 @@ export const reportService = {
 
       return { success: true, filename };
     } catch (err) {
+      // A real failure must reach the user, not turn into a partial CSV that looks like success.
+      if (!isMockFallbackAllowed()) {
+        const data = (err as any)?.response?.data;
+        let message = (err as any)?.message || "Export failed";
+        if (data instanceof Blob) {
+          try {
+            const body = JSON.parse(await data.text());
+            message = body?.error?.message || body?.message || message;
+          } catch {
+            // keep the generic message
+          }
+        }
+        throw new Error(Array.isArray(message) ? message.join(", ") : message);
+      }
       console.warn("Backend report export call failed, generating client-side fallback export:", err);
 
       // Client-side fallback if backend API is offline/mock

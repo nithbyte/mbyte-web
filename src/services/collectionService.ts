@@ -50,6 +50,8 @@ function mapApiCollection(item: any): Collection {
     receiptImageUrl: item.receiptImageUrl || null,
     invoiceNumber: item.invoiceNumber || (item.order ? item.order.orderNumber : undefined),
     createdAt: item.createdAt || item.timestamp || new Date().toISOString(),
+    bouncedAt: item.bouncedAt || null,
+    bounceReason: item.bounceReason || null,
   };
 }
 
@@ -193,10 +195,13 @@ export const collectionService = {
     date?: string;
   }): Promise<CollectionKPIs> {
     try {
-      const list = await this.getCollections({
-        mrId: params?.mrId,
-        territoryId: params?.territoryId,
-      });
+      // Bounced receipts brought in no money.
+      const list = (
+        await this.getCollections({
+          mrId: params?.mrId,
+          territoryId: params?.territoryId,
+        })
+      ).filter((c) => !c.bouncedAt);
       const todayDate = params?.date || new Date().toISOString().split("T")[0];
       const currentMonthPrefix = todayDate.substring(0, 7);
 
@@ -302,7 +307,7 @@ export const collectionService = {
         const dateStr = `${yyyy}-${mm}-${dd}`;
         const label = d.toLocaleDateString("en-IN", { month: "short", day: "2-digit" });
         const colsOnDay = (list || []).filter(
-          (c) => c.paymentDate === dateStr || c.createdAt.startsWith(dateStr)
+          (c) => !c.bouncedAt && (c.paymentDate === dateStr || c.createdAt.startsWith(dateStr))
         );
         const totalVal = Math.round(colsOnDay.reduce((s, c) => s + c.amount, 0));
         days.push({
@@ -332,6 +337,12 @@ export const collectionService = {
     }
 
     return Promise.resolve(days);
+  },
+
+  /** Cheque bounced / transfer failed: reverses what the receipt paid on invoices. */
+  async markBounced(id: string, reason: string): Promise<Collection> {
+    const res = await apiClient.post<any>(`/collections/${id}/bounce`, { reason });
+    return mapApiCollection(res);
   },
 
   async reconcileCheque(id: string, status: string = "CLEARED"): Promise<Collection> {

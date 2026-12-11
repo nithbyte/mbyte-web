@@ -74,6 +74,8 @@ export interface DistributorStockItem {
   status: "AVAILABLE" | "LOW_STOCK" | "OUT_OF_STOCK";
   batchNumber?: string;
   expiryDate?: string;
+  /** Batch split of `quantity`; batch "" = not specified. */
+  batches?: Array<{ batch: string; expiry: string | null; qty: number }>;
   notes?: string;
   checkedAt: string;
 }
@@ -336,17 +338,14 @@ export const distributorService = {
     try {
       const payload: Record<string, any> = {
         productId: input.productId,
-        customerType: "DISTRIBUTOR",
-        distributorId: input.distributorId,
-        mrId: input.mrId || "mr_001",
-        status,
+        mode: input.mode || "ADD",
         quantity: Number(input.quantity),
+        reason: input.notes?.trim() || "Manual stock update",
       };
       if (input.batchNumber) payload.batchNumber = input.batchNumber;
       if (input.expiryDate) payload.expiryDate = input.expiryDate;
-      if (input.notes) payload.notes = input.notes;
 
-      const res = await apiClient.post<any>("/product-presence", payload);
+      const res = await apiClient.post<any>(`/distributors/${input.distributorId}/stocks/adjust`, payload);
       if (res && res.id) {
         return res;
       }

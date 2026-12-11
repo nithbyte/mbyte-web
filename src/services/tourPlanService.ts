@@ -9,9 +9,10 @@ export interface TourPlanCall {
   doctorId?: string;
   pharmacyId?: string;
   distributorId?: string;
-  doctor?: { name: string; specialty: string; clinicName: string };
-  pharmacy?: { name: string; address: string };
-  distributor?: { name: string; address: string };
+  doctor?: { name: string; specialty: string; clinicName?: string; address?: string; tier?: string };
+  pharmacy?: { name: string; address: string; proprietorName?: string };
+  distributor?: { name: string; address: string; contactPerson?: string };
+  visit?: { id: string; status: string } | null;
   priority: number;
   objective?: string;
   visitId?: string;
@@ -68,6 +69,27 @@ export interface TourPlan {
   approvedBy?: { id: string; firstName: string; lastName: string; email: string };
   reopenedBy?: { id: string; firstName: string; lastName: string; email: string };
   _count?: { days: number };
+  summary?: TourPlanSummary;
+}
+
+export interface TourPlanSummary {
+  totalDays: number;
+  fieldDays: number;
+  leaveDays: number;
+  holidayDays: number;
+  otherDays: number;
+  fieldDaysWithoutCalls: number;
+  targetCalls: number;
+  plannedCalls: number;
+  doctorCalls: number;
+  chemistCalls: number;
+  stockistCalls: number;
+  uniqueDoctors: number;
+  uniqueChemists: number;
+  uniqueStockists: number;
+  doctorsByTier: Record<string, number>;
+  completedCalls: number;
+  submissionComments?: string;
 }
 
 export interface TourPlanQueryParams {

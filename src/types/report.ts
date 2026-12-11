@@ -3,6 +3,7 @@ export interface ReportFilterParams {
   territoryId?: string;
   mrId?: string;
   productId?: string;
+  distributorId?: string;
 }
 
 export type ReportTab =

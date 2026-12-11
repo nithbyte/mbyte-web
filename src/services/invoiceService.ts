@@ -64,6 +64,12 @@ function mapApiInvoice(inv: any): Invoice {
           lineTotal: Number(it.lineTotal || 0),
         }))
       : [],
+    creditedAmount: Number(inv.creditedAmount || 0),
+    creditNotes: inv.creditNotes,
+    gst: inv.gst,
+    seller: inv.seller,
+    buyerAddress: inv.pharmacy?.address || inv.distributor?.address,
+    lines: inv.lines,
     allocations: Array.isArray(inv.allocations)
       ? inv.allocations.map((a: any) => ({
           id: a.id,
@@ -190,11 +196,13 @@ export const invoiceService = {
   }): Promise<{ data: Invoice[]; total: number }> {
     try {
       const res: any = await apiClient.get("/invoices", { params });
-      const rawList = Array.isArray(res) ? res : res?.data || res?.items;
-      if (Array.isArray(rawList) && rawList.length > 0) {
+      const body = res?.data && !Array.isArray(res.data) ? res.data : res;
+      // The API answers { invoices, total }; older shapes were a bare array or { data | items }.
+      const rawList = Array.isArray(body) ? body : body?.invoices || body?.data || body?.items;
+      if (Array.isArray(rawList) && (rawList.length > 0 || !isMockFallbackAllowed())) {
         return {
           data: rawList.map(mapApiInvoice),
-          total: res?.meta?.total || rawList.length,
+          total: body?.total || body?.meta?.total || rawList.length,
         };
       }
     } catch (err) {
@@ -246,6 +254,14 @@ export const invoiceService = {
 
   async createFromOrder(orderId: string, payload?: any): Promise<Invoice> {
     const res: any = await apiClient.post(`/invoices/from-order/${orderId}`, payload || {});
+    return mapApiInvoice(res?.data || res);
+  },
+
+  async createCreditNote(
+    invoiceId: string,
+    payload: { reason: string; items: Array<{ productId: string; quantity: number }>; restock: boolean },
+  ): Promise<Invoice> {
+    const res: any = await apiClient.post(`/invoices/${invoiceId}/credit-notes`, payload);
     return mapApiInvoice(res?.data || res);
   },
 

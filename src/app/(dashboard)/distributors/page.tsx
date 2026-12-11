@@ -26,7 +26,6 @@ import {
   useUpdateDistributor,
   useRecordStockInward,
   useProducts,
-  useMRList,
   useTerritories,
 } from "@/hooks";
 import { SecondarySalesUploadModal } from "@/features/distributors/SecondarySalesUploadModal";
@@ -58,7 +57,9 @@ import {
   Building2,
   CheckCircle2,
   FileSpreadsheet,
+  Download,
 } from "lucide-react";
+import { reportService } from "@/services/reportService";
 
 export default function DistributorsPage() {
   const { selectedTerritoryId } = useFilterStore();
@@ -80,7 +81,6 @@ export default function DistributorsPage() {
     territoryId,
   });
   const { data: productList } = useProducts();
-  const { data: mrList } = useMRList();
 
   // Mutations
   const createMutation = useCreateDistributor();
@@ -110,10 +110,10 @@ export default function DistributorsPage() {
     productId: "",
     quantity: 50,
     status: "AVAILABLE",
-    batchNumber: "NOV-BATCH-2026-A1",
-    expiryDate: "2028-12-31",
-    mrId: "mr_001",
-    notes: "Consignment inwarded at stockist warehouse",
+    batchNumber: "",
+    expiryDate: "",
+    mode: "ADD",
+    notes: "",
   };
   const [stockForm, setStockForm] = useState<StockInwardInput>(initialStockForm);
   const [stockErrors, setStockErrors] = useState<Record<string, string>>({});
@@ -219,10 +219,10 @@ export default function DistributorsPage() {
       productId: productList?.[0]?.id || "",
       quantity: 50,
       status: "AVAILABLE",
-      batchNumber: "NOV-BATCH-2026-A1",
-      expiryDate: "2028-12-31",
-      mrId: mrList?.[0]?.id || "mr_001",
-      notes: dst ? `Consignment inwarded at ${dst.name}` : "Wholesale stockist consignment inwarding",
+      batchNumber: "",
+      expiryDate: "",
+      mode: "ADD",
+      notes: "",
     });
     setStockErrors({});
     setStockSuccessMsg("");
@@ -234,9 +234,11 @@ export default function DistributorsPage() {
     const errors: Record<string, string> = {};
     if (!stockForm.distributorId) errors.distributorId = "Please select a target stockist.";
     if (!stockForm.productId) errors.productId = "Please select a pharmaceutical product.";
-    if (stockForm.quantity === undefined || isNaN(Number(stockForm.quantity)) || Number(stockForm.quantity) < 0) {
-      errors.quantity = "Inward quantity must be 0 or greater.";
+    const minQty = stockForm.mode === "SET" ? 0 : 1;
+    if (stockForm.quantity === undefined || isNaN(Number(stockForm.quantity)) || Number(stockForm.quantity) < minQty) {
+      errors.quantity = minQty === 0 ? "Counted quantity must be 0 or greater." : "Quantity must be at least 1.";
     }
+    if (!stockForm.notes?.trim()) errors.notes = "Enter a reason, e.g. invoice number, physical count, expiry write-off.";
 
     if (Object.keys(errors).length > 0) {
       setStockErrors(errors);
@@ -252,16 +254,38 @@ export default function DistributorsPage() {
         batchNumber: stockForm.batchNumber,
         expiryDate: stockForm.expiryDate,
         notes: stockForm.notes,
-        mrId: stockForm.mrId,
+        mode: stockForm.mode,
       });
 
-      setStockSuccessMsg("Stock inventory recorded and synchronized successfully!");
+      setStockSuccessMsg("Stock updated.");
       setTimeout(() => {
         setIsStockInwardOpen(false);
         setStockSuccessMsg("");
       }, 1200);
     } catch (err: any) {
       setStockErrors({ form: err?.message || "Failed to record stock inwarding." });
+    }
+  };
+
+  const [exportNotice, setExportNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [isExportingStock, setIsExportingStock] = useState(false);
+  const handleExportStock = async (reportType: "stockist-stock" | "stock-movements", distributorId?: string) => {
+    setIsExportingStock(true);
+    setExportNotice(null);
+    try {
+      const res = await reportService.downloadReportExport({
+        reportType,
+        format: "xlsx",
+        filters: {
+          distributorId,
+          territoryId: !distributorId && territoryId !== "ALL" ? territoryId : undefined,
+        },
+      });
+      setExportNotice({ type: "success", text: `Downloaded ${res.filename}` });
+    } catch (err: any) {
+      setExportNotice({ type: "error", text: err?.message || "Export failed" });
+    } finally {
+      setIsExportingStock(false);
     }
   };
 
@@ -273,6 +297,11 @@ export default function DistributorsPage() {
     }
     setTimeout(() => refetch(), 0);
   };
+
+  // An export message belongs to where it was triggered; opening a stockist starts clean.
+  React.useEffect(() => {
+    if (selectedDetails) setExportNotice(null);
+  }, [selectedDetails]);
 
   // History & live stocks queries for selected distributor
   const { data: historyItems, isLoading: isHistoryLoading } = useDistributorHistory(
@@ -308,6 +337,28 @@ export default function DistributorsPage() {
               <PackagePlus className="h-3.5 w-3.5 text-emerald-600" />
               <span>Inward Stock</span>
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isExportingStock}
+              onClick={() => handleExportStock("stockist-stock")}
+              className="gap-1.5 text-xs"
+              title="Download current stock of every stockist (in the selected territory) as Excel"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{isExportingStock ? "Exporting..." : "Export Stock (Excel)"}</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isExportingStock}
+              onClick={() => handleExportStock("stock-movements")}
+              className="gap-1.5 text-xs"
+              title="Download every stock change (uploads, adjustments, deliveries) as Excel"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Stock Movements</span>
+            </Button>
             <Button variant="primary" size="sm" onClick={handleOpenCreate} className="gap-1.5 text-xs">
               <Plus className="h-4 w-4" />
               <span>Register New Distributor</span>
@@ -315,6 +366,19 @@ export default function DistributorsPage() {
           </div>
         }
       />
+
+      {exportNotice && !selectedDetails && (
+        <div
+          role={exportNotice.type === "error" ? "alert" : "status"}
+          className={`rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+            exportNotice.type === "error"
+              ? "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+              : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+          }`}
+        >
+          {exportNotice.text}
+        </div>
+      )}
 
       {/* Filter Bar */}
       <Card className="p-4 bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800">
@@ -961,8 +1025,8 @@ export default function DistributorsPage() {
 
             {/* Live Stockist Inventory Snapshot */}
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2 bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 py-2 bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
                   <Boxes className="h-3.5 w-3.5 text-[#FF6B00]" />
                   <span>Current Stockist Inventory</span>
                   {stockistInventory && (
@@ -971,18 +1035,52 @@ export default function DistributorsPage() {
                     </Badge>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const curr = selectedDetails;
-                    setSelectedDetails(null);
-                    handleOpenSecondarySales(curr);
-                  }}
-                  className="text-[11px] font-semibold text-[#FF6B00] hover:underline cursor-pointer"
-                >
-                  + Upload Secondary Sales
-                </button>
+                <div className="flex flex-wrap items-center gap-3 whitespace-nowrap">
+                  <button
+                    type="button"
+                    disabled={isExportingStock}
+                    onClick={() => handleExportStock("stockist-stock", selectedDetails.id)}
+                    className="text-[11px] font-semibold text-sky-600 hover:underline cursor-pointer disabled:opacity-50"
+                  >
+                    Export Excel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isExportingStock}
+                    onClick={() => handleExportStock("stock-movements", selectedDetails.id)}
+                    className="text-[11px] font-semibold text-sky-600 hover:underline cursor-pointer disabled:opacity-50"
+                  >
+                    Movements
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const curr = selectedDetails;
+                      setSelectedDetails(null);
+                      handleOpenStockInward(curr);
+                    }}
+                    className="text-[11px] font-semibold text-emerald-600 hover:underline cursor-pointer"
+                  >
+                    Adjust Stock
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const curr = selectedDetails;
+                      setSelectedDetails(null);
+                      handleOpenSecondarySales(curr);
+                    }}
+                    className="text-[11px] font-semibold text-[#FF6B00] hover:underline cursor-pointer"
+                  >
+                    + Upload Secondary Sales
+                  </button>
+                </div>
               </div>
+              {exportNotice && (
+                <div role={exportNotice.type === "error" ? "alert" : "status"} className={`px-3 py-1.5 text-[11px] font-semibold ${exportNotice.type === "error" ? "text-rose-600" : "text-emerald-600"}`}>
+                  {exportNotice.text}
+                </div>
+              )}
 
               <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                 {isStocksLoading ? (
@@ -995,9 +1093,14 @@ export default function DistributorsPage() {
                           {s.productName}
                         </div>
                         <div className="text-[10px] text-slate-400 truncate">
-                          {s.sku} {s.batchNumber ? `• Batch: ${s.batchNumber}` : ""} • Updated{" "}
-                          {formatDate(s.checkedAt)}
+                          {s.sku} • Updated {formatDate(s.checkedAt)}
                         </div>
+                        {(s.batches || []).map((b) => (
+                          <div key={b.batch || "-"} className="text-[10px] text-slate-500 dark:text-slate-400">
+                            Batch {b.batch || "(not specified)"}
+                            {b.expiry ? ` • Exp ${formatDate(b.expiry)}` : ""} • {b.qty} units
+                          </div>
+                        ))}
                       </div>
                       <div className="flex items-center gap-2 shrink-0 ml-2">
                         <span className="font-mono font-bold text-slate-900 dark:text-white">
@@ -1201,19 +1304,17 @@ export default function DistributorsPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Handling Officer / MR *
+                  Adjustment Type *
                 </label>
                 <select
-                  id="stock-mr"
-                  value={stockForm.mrId}
-                  onChange={(e) => setStockForm((f) => ({ ...f, mrId: e.target.value }))}
+                  id="stock-mode"
+                  value={stockForm.mode}
+                  onChange={(e) => setStockForm((f) => ({ ...f, mode: e.target.value as StockInwardInput["mode"] }))}
                   className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
                 >
-                  {mrList?.map((mr) => (
-                    <option key={mr.id} value={mr.id}>
-                      {mr.name} — {mr.territoryName || "Territory Field Force"}
-                    </option>
-                  ))}
+                  <option value="ADD">Stock received (add)</option>
+                  <option value="REMOVE">Damaged / expired / returned (remove)</option>
+                  <option value="SET">Physical count (set exact stock)</option>
                 </select>
               </div>
             </div>
@@ -1256,7 +1357,7 @@ export default function DistributorsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Inward Quantity (Packs / Units) *
+                  {stockForm.mode === "SET" ? "Counted Quantity (Packs) *" : stockForm.mode === "REMOVE" ? "Quantity to Remove (Packs) *" : "Quantity Received (Packs) *"}
                 </label>
                 <Input
                   id="stock-qty"
@@ -1378,15 +1479,16 @@ export default function DistributorsPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                Consignment / Inward Remarks
+                Reason / Reference *
               </label>
               <Input
                 id="stock-notes"
                 placeholder="e.g. Invoice #INV-4921 / Consignment received via VRL Logistics"
                 value={stockForm.notes}
                 onChange={(e) => setStockForm((f) => ({ ...f, notes: e.target.value }))}
-                className="h-9 text-xs"
+                className={`h-9 text-xs ${stockErrors.notes ? "border-rose-400" : ""}`}
               />
+              {stockErrors.notes && <p className="text-[11px] text-rose-500 mt-0.5">{stockErrors.notes}</p>}
             </div>
           </div>
 
@@ -1412,7 +1514,7 @@ export default function DistributorsPage() {
               className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white"
             >
               <PackageCheck className="h-3.5 w-3.5" />
-              {recordStockMutation.isPending ? "Recording Inward..." : "Inward Stock & Update Inventory"}
+              {recordStockMutation.isPending ? "Saving..." : "Save Stock Adjustment"}
             </Button>
           </div>
         </form>

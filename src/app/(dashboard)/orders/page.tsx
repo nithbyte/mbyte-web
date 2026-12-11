@@ -35,6 +35,7 @@ import {
 } from "@/hooks";
 import { formatCurrency, formatDate, formatOperatingDateDisplay } from "@/lib/utils";
 import { useFilterStore } from "@/store";
+import { invoiceService } from "@/services/invoiceService";
 import {
   ShoppingCart,
   Receipt,
@@ -104,6 +105,10 @@ export default function OrdersPage() {
   const [statusRemarks, setStatusRemarks] = useState<string>("");
   const [busyOrderId, setBusyOrderId] = useState<string | null>(null);
   const [actionBanner, setActionBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  // A message belongs to the order it was about; opening another order starts clean.
+  React.useEffect(() => {
+    if (selectedOrderId) setActionBanner(null);
+  }, [selectedOrderId]);
 
   const updateOrderStatusMutation = useUpdateOrderStatus();
   const cancelOrderMutation = useCancelOrder();
@@ -127,6 +132,22 @@ export default function OrdersPage() {
         type: "error",
         text: err?.message || "Failed to update order status.",
       });
+    } finally {
+      setBusyOrderId(null);
+    }
+  };
+
+  const handleGenerateInvoice = async (orderId: string) => {
+    setBusyOrderId(orderId);
+    setActionBanner(null);
+    try {
+      const invoice = await invoiceService.createFromOrder(orderId);
+      setActionBanner({
+        type: "success",
+        text: `Invoice ${invoice.invoiceNumber} issued for ${formatCurrency(invoice.totalAmount)}. Track payment in Receivables.`,
+      });
+    } catch (err: any) {
+      setActionBanner({ type: "error", text: err?.message || "Failed to generate invoice." });
     } finally {
       setBusyOrderId(null);
     }
@@ -722,6 +743,18 @@ export default function OrdersPage() {
           </div>
         ) : (
           <div className="space-y-5 py-2 text-xs">
+            {actionBanner && (
+              <div
+                role={actionBanner.type === "error" ? "alert" : "status"}
+                className={`rounded-lg border px-3 py-2 font-semibold ${
+                  actionBanner.type === "success"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                    : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+                }`}
+              >
+                {actionBanner.text}
+              </div>
+            )}
             {/* Top Status Banner */}
             <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
@@ -768,10 +801,24 @@ export default function OrdersPage() {
                   Employee Code: {activeOrder.mrEmployeeCode}
                 </div>
                 <div className="text-slate-500 text-[11px] mt-1">
-                  Distributor: {activeOrder.distributorName || "Sri Ram Pharma Distributors"}
+                  Stockist: {activeOrder.distributorName || "—"}
                 </div>
               </div>
             </div>
+
+            {!!activeOrder.stockWarnings?.length && (
+              <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                <div className="font-semibold mb-1">More than {activeOrder.distributorName || "the stockist"} has in stock</div>
+                <ul className="list-disc pl-4 space-y-0.5">
+                  {activeOrder.stockWarnings.map((w) => (
+                    <li key={w.productId}>
+                      {w.productName}: ordered {w.ordered}, in stock {w.inStock} (short by {w.shortBy})
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-1 text-[11px]">You can still accept it; check with the stockist or update its stock first.</div>
+              </div>
+            )}
 
             {/* Order Items Table */}
             <div>
@@ -995,6 +1042,27 @@ export default function OrdersPage() {
                     Cancel Order
                   </Button>
                 </div>
+              </div>
+            )}
+
+            {(activeOrder.status === "DISPATCHED" || activeOrder.status === "DELIVERED") && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-3.5">
+                <div className="text-xs text-slate-700 dark:text-slate-300 flex-1 min-w-[180px]">
+                  Bill this order to the customer. Payment terms: 30 days.
+                </div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  disabled={busyOrderId === activeOrder.id}
+                  onClick={() => handleGenerateInvoice(activeOrder.id)}
+                  className="gap-1.5"
+                >
+                  {busyOrderId === activeOrder.id && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  Generate Invoice
+                </Button>
+                <Link href="/receivables" className="text-xs font-semibold text-sky-600 hover:underline">
+                  Open Receivables
+                </Link>
               </div>
             )}
 

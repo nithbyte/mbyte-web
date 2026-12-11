@@ -24,6 +24,7 @@ import {
 import { Modal } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { invoiceService } from "@/services/invoiceService";
+import { InvoiceReturnsPanel } from "@/features/invoices/InvoiceReturnsPanel";
 import { usePharmacies } from "@/hooks";
 import { useFilterStore } from "@/store";
 import { formatCurrency, formatDate, formatOperatingDateDisplay } from "@/lib/utils";
@@ -791,6 +792,14 @@ export default function ReceivablesPage() {
                 </Table>
               </div>
             </div>
+
+            <InvoiceReturnsPanel
+              invoice={selectedInvoice}
+              onChanged={(inv) => {
+                setSelectedInvoice(inv);
+                fetchData();
+              }}
+            />
 
             {/* Reversal Inline Form */}
             {reversalAllocId && (

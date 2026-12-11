@@ -133,6 +133,11 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               featureKey: "tourPlanning",
             },
             {
+              title: "Monthly Reports",
+              href: "/monthly-reports",
+              icon: ClipboardList,
+            },
+            {
               title: "Daily Call Reports (DCR)",
               href: "/dcr",
               icon: FileCheck,
@@ -332,6 +337,11 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               href: "/tour-plans",
               icon: CalendarDays,
               featureKey: "tourPlanning",
+            },
+            {
+              title: "Monthly Reports",
+              href: "/monthly-reports",
+              icon: ClipboardList,
             },
             {
               title: "Daily Call Reports (DCR)",

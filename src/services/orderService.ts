@@ -50,6 +50,7 @@ function mapApiOrder(o: any): Order {
     territoryName: o.territoryName || o.mr?.territoryName || "—",
     distributorId: o.distributorId,
     distributorName: o.distributor?.name || o.distributorName || "—",
+    stockWarnings: o.stockWarnings,
     status: o.status,
     totalAmount: Number(o.totalAmount) || 0,
     subtotalAmount: Number(o.subtotalAmount) || 0,

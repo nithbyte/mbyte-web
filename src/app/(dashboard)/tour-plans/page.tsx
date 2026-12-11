@@ -39,8 +39,8 @@ import { useFilterStore } from "@/store";
 
 export default function TourPlansPage() {
   const { operatingDate, setOperatingDate, selectedTerritoryId } = useFilterStore();
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
-  const [selectedMonth, setSelectedMonth] = useState<number>(10);
+  const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
+  const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth() + 1);
   const [statusFilter, setStatusFilter] = useState<TourPlanStatus | "ALL">("ALL");
   const [search, setSearch] = useState("");
 
@@ -453,6 +453,69 @@ export default function TourPlansPage() {
               </div>
             </div>
 
+            {/* At-a-glance plan summary for the approver */}
+            {selectedPlan.summary && (
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  {[
+                    { label: "Field days", value: selectedPlan.summary.fieldDays, hint: `${selectedPlan.summary.totalDays} days planned` },
+                    { label: "Leave / holidays", value: `${selectedPlan.summary.leaveDays} / ${selectedPlan.summary.holidayDays}`, hint: `${selectedPlan.summary.otherDays} meeting/transit days` },
+                    { label: "Planned calls", value: selectedPlan.summary.plannedCalls, hint: `Target ${selectedPlan.summary.targetCalls} on field days` },
+                    { label: "Calls done so far", value: selectedPlan.summary.completedCalls, hint: selectedPlan.status === "APPROVED" ? "From approved visits" : "Counted after approval" },
+                    { label: "Doctor calls", value: selectedPlan.summary.doctorCalls, hint: `${selectedPlan.summary.uniqueDoctors} different doctors` },
+                    { label: "Chemist calls", value: selectedPlan.summary.chemistCalls, hint: `${selectedPlan.summary.uniqueChemists} different chemists` },
+                    { label: "Stockist calls", value: selectedPlan.summary.stockistCalls, hint: `${selectedPlan.summary.uniqueStockists} different stockists` },
+                    {
+                      label: "Doctors by class",
+                      value: Object.keys(selectedPlan.summary.doctorsByTier).length
+                        ? Object.entries(selectedPlan.summary.doctorsByTier).map(([t, n]) => `${t}: ${n}`).join("  ")
+                        : "None",
+                      hint: "Unique doctors per tier",
+                    },
+                  ].map((m) => (
+                    <div key={m.label} className="p-2.5 rounded-lg border bg-muted/30">
+                      <div className="text-[11px] font-semibold uppercase text-muted-foreground">{m.label}</div>
+                      <div className="text-base font-bold text-foreground mt-0.5">{m.value}</div>
+                      <div className="text-[11px] text-muted-foreground">{m.hint}</div>
+                    </div>
+                  ))}
+                </div>
+                {selectedPlan.summary.fieldDaysWithoutCalls > 0 && (
+                  <div className="p-2.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-md text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    {selectedPlan.summary.fieldDaysWithoutCalls} field day(s) have no customer calls listed.
+                  </div>
+                )}
+              </div>
+            )}
+
+            {selectedPlan.summary?.submissionComments && (
+              <div className="p-3 bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 rounded-md flex items-start gap-2 text-xs text-sky-900 dark:text-sky-200">
+                <FileText className="h-4 w-4 shrink-0 mt-0.5 text-sky-600" />
+                <span>
+                  <strong>Note from MR:</strong> {selectedPlan.summary.submissionComments}
+                </span>
+              </div>
+            )}
+
+            {(selectedPlan.submittedAt || selectedPlan.approvedAt) && (
+              <div className="text-xs text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
+                {selectedPlan.submittedAt && (
+                  <span>
+                    <Send className="inline h-3.5 w-3.5 mr-1" />
+                    Submitted {new Date(selectedPlan.submittedAt).toLocaleString("en-IN")}
+                  </span>
+                )}
+                {selectedPlan.approvedAt && (
+                  <span>
+                    <CheckCircle className="inline h-3.5 w-3.5 mr-1 text-emerald-600" />
+                    Approved {new Date(selectedPlan.approvedAt).toLocaleString("en-IN")}
+                    {selectedPlan.approvedBy ? ` by ${selectedPlan.approvedBy.firstName} ${selectedPlan.approvedBy.lastName}` : ""}
+                  </span>
+                )}
+              </div>
+            )}
+
             {/* Notes & Audit Alert Banners */}
             {selectedPlan.reviewComments && (
               <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-md flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
@@ -485,14 +548,24 @@ export default function TourPlansPage() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-foreground">{day.date}</span>
+                        <span className="font-bold text-sm text-foreground">
+                          {new Date(`${String(day.date).slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-IN", {
+                            weekday: "short",
+                            day: "2-digit",
+                            month: "short",
+                            timeZone: "UTC",
+                          })}
+                        </span>
+                        {!day.isWorkingDay && <Badge variant="secondary">Non-working</Badge>}
                         <Badge variant={day.activityType === "FIELD_WORK" ? "outline" : "secondary"}>
                           {day.activityType}
                         </Badge>
                       </div>
-                      <span className="text-xs text-muted-foreground">
-                        Target Calls: {day.targetCallCount} • Planned: {day.plannedCalls?.length || 0}
-                      </span>
+                      {day.activityType === "FIELD_WORK" && day.isWorkingDay ? (
+                        <span className="text-xs text-muted-foreground">
+                          Target Calls: {day.targetCallCount} • Planned: {day.plannedCalls?.length || 0}
+                        </span>
+                      ) : null}
                     </div>
 
                     {day.routeDescription && (
@@ -524,14 +597,24 @@ export default function TourPlansPage() {
                                 </span>
                                 {call.doctor && (
                                   <div className="text-muted-foreground">
-                                    {call.doctor.name} ({call.doctor.specialty})
+                                    <span className="text-foreground">{call.doctor.name}</span> ({call.doctor.specialty})
+                                    {call.doctor.tier && <span className="ml-1 font-semibold">• Class {call.doctor.tier}</span>}
+                                    {(call.doctor.clinicName || call.doctor.address) && (
+                                      <div className="text-[11px]">{[call.doctor.clinicName, call.doctor.address].filter(Boolean).join(", ")}</div>
+                                    )}
                                   </div>
                                 )}
                                 {call.pharmacy && (
-                                  <div className="text-muted-foreground">{call.pharmacy.name}</div>
+                                  <div className="text-muted-foreground">
+                                    <span className="text-foreground">{call.pharmacy.name}</span>
+                                    {call.pharmacy.address && <div className="text-[11px]">{call.pharmacy.address}</div>}
+                                  </div>
                                 )}
                                 {call.distributor && (
-                                  <div className="text-muted-foreground">{call.distributor.name}</div>
+                                  <div className="text-muted-foreground">
+                                    <span className="text-foreground">{call.distributor.name}</span>
+                                    {call.distributor.address && <div className="text-[11px]">{call.distributor.address}</div>}
+                                  </div>
                                 )}
                                 {call.objective && (
                                   <div className="text-[11px] text-muted-foreground mt-0.5">
@@ -540,8 +623,8 @@ export default function TourPlansPage() {
                                 )}
                               </div>
                               {call.visitId && (
-                                <Badge variant="success" className="text-[10px] py-0">
-                                  VISIT LINKED
+                                <Badge variant={call.visit?.status === "COMPLETED" ? "success" : "outline"} className="text-[10px] py-0">
+                                  {call.visit?.status ? call.visit.status.replace(/_/g, " ") : "VISIT LINKED"}
                                 </Badge>
                               )}
                             </div>
@@ -569,6 +652,7 @@ export default function TourPlansPage() {
                       <div>
                         <span className="font-semibold">{a.action}:</span>{" "}
                         <span className="text-muted-foreground">{a.fromStatus} → {a.toStatus}</span>{" "}
+                        {a.actor && <span className="text-muted-foreground"> by {a.actor.firstName} {a.actor.lastName}</span>}{" "}
                         {a.comments && <span className="italic">({a.comments})</span>}
                       </div>
                       <div className="text-[11px] text-muted-foreground">

@@ -68,8 +68,34 @@ export interface Invoice {
   terms?: string;
   items: InvoiceItem[];
   allocations?: PaymentAllocation[];
+  creditedAmount?: number;
+  creditNotes?: CreditNote[];
+  gst?: { supply: 'INTRA_STATE' | 'INTER_STATE' | 'UNKNOWN'; cgst: number; sgst: number; igst: number; sellerGstin?: string; buyerGstin?: string };
+  seller?: { name: string; gstin?: string; address?: string; phone?: string };
+  buyerAddress?: string;
+  lines?: InvoiceLine[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface InvoiceLine {
+  productId: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  discount: number;
+  taxRate: number;
+  lineTotal: number;
+}
+
+export interface CreditNote {
+  id: string;
+  creditNoteNumber: string;
+  noteDate: string;
+  reason: string;
+  totalAmount: number;
+  restocked: boolean;
+  items: Array<{ productId: string; productName: string; quantity: number; lineTotal: number }>;
 }
 
 export interface CustomerAging {
@@ -87,7 +113,7 @@ export interface CustomerAging {
 
 export interface StatementEntry {
   date: string;
-  type: 'INVOICE' | 'COLLECTION' | 'ALLOCATION' | 'REVERSAL';
+  type: 'INVOICE' | 'COLLECTION' | 'ALLOCATION' | 'PAYMENT' | 'REVERSAL' | 'CREDIT_NOTE';
   referenceNumber: string;
   description: string;
   debit: number;

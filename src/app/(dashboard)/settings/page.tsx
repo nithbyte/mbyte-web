@@ -9,6 +9,7 @@ import { useCurrentUser } from "@/hooks";
 import { Shield, MapPin, UserCheck, Lock } from "lucide-react";
 import { normalizeRole } from "@/types";
 import { AccountDeletionRequestsCard } from "@/features/account/AccountDeletionRequestsCard";
+import { CompanyGstinCard } from "@/features/settings/CompanyGstinCard";
 
 export default function SettingsPage() {
   const { data: currentUser } = useCurrentUser();
@@ -138,6 +139,10 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+
+        {normalizeRole(currentUser?.role) === "ADMIN" && currentUser?.organizationId && (
+          <CompanyGstinCard organizationId={currentUser.organizationId} />
+        )}
 
         {/* In-app account deletion requests (company admins) */}
         {normalizeRole(currentUser?.role) === "ADMIN" && <AccountDeletionRequestsCard />}
