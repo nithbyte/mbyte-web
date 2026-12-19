@@ -97,6 +97,8 @@ function mapApiVisit(v: any): Visit {
     customerLongitude: toCoord(v.customer?.longitude ?? v.doctor?.longitude ?? v.pharmacy?.longitude ?? v.customerLongitude),
     plannedDate: v.scheduledDate?.split("T")[0] || getLocalTodayDate(),
     scheduledDate: v.scheduledDate?.split("T")[0] || getLocalTodayDate(),
+    rescheduledFrom: v.rescheduledFrom ? String(v.rescheduledFrom).split("T")[0] : null,
+    rescheduleReason: v.rescheduleReason ?? null,
     scheduledStartTime: scheduledStartTimeStr || "10:00 AM",
     scheduledEndTime: v.scheduledEndTime || "10:30 AM",
     status: v.status || "PLANNED",

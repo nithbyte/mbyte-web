@@ -2,8 +2,23 @@ export type DoctorTier = "A_PLUS" | "A" | "B";
 export type DoctorCategory = "DOCTOR" | "PURCHASING_DOCTOR";
 export type DoctorApprovalStatus = "PENDING_APPROVAL" | "APPROVED" | "REJECTED";
 
+export type PracticeType = "CLINIC" | "HOSPITAL" | "NURSING_HOME";
+
+export interface DoctorTaggedProduct {
+  productId: string;
+  brandName: string;
+  genericName: string;
+  dosageForm?: string;
+  imageUrl?: string | null;
+}
+
 export interface Doctor {
   id: string;
+  practiceType?: PracticeType;
+  hospitalName?: string | null;
+  isCore?: boolean;
+  taggedProducts?: DoctorTaggedProduct[];
+  productIds?: string[];
   organizationId: string;
   name: string;
   specialty: string;
@@ -59,6 +74,11 @@ export interface DoctorInput {
   visitFrequency: number;
   latitude: number;
   longitude: number;
+  practiceType?: PracticeType;
+  hospitalName?: string;
+  isCore?: boolean;
+  /** Brands tagged to this doctor; only these are shown to the MR during a visit. */
+  productIds?: string[];
 }
 
 export interface Pharmacy {

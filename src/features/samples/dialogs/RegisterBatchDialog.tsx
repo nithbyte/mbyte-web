@@ -52,7 +52,7 @@ export const RegisterBatchDialog: React.FC<RegisterBatchDialogProps> = ({
             className="w-full text-xs h-9 rounded-md border border-input bg-background px-3"
             required
           >
-            <option value="">Select a pharmaceutical product...</option>
+            <option value="">Select a brand from the catalog...</option>
             {products.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name || p.brandName} ({p.sku})

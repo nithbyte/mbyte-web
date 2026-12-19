@@ -61,6 +61,7 @@ import {
 } from "lucide-react";
 import type { DoctorCategory } from "@/types";
 import { mapsService } from "@/services/mapsService";
+import { DoctorSfaFields } from "./DoctorSfaFields";
 
 export function DoctorsRegistryPage({
   doctorCategory = "DOCTOR",
@@ -175,6 +176,10 @@ export function DoctorsRegistryPage({
     visitFrequency: 2,
     latitude: 13.0569,
     longitude: 80.252,
+    practiceType: "CLINIC",
+    hospitalName: "",
+    isCore: false,
+    productIds: [],
   });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [isGeocoding, setIsGeocoding] = useState(false);
@@ -275,6 +280,10 @@ export function DoctorsRegistryPage({
       visitFrequency: 2,
       latitude: 13.0569,
       longitude: 80.252,
+      practiceType: "CLINIC",
+      hospitalName: "",
+      isCore: false,
+      productIds: [],
     });
     setFormErrors({});
     setGeotagStatus(null);
@@ -298,6 +307,10 @@ export function DoctorsRegistryPage({
       visitFrequency: doc.visitFrequency || 2,
       latitude: doc.latitude,
       longitude: doc.longitude,
+      practiceType: doc.practiceType || "CLINIC",
+      hospitalName: doc.hospitalName || "",
+      isCore: !!doc.isCore,
+      productIds: doc.productIds || [],
     });
     setFormErrors({});
   };
@@ -708,9 +721,17 @@ export function DoctorsRegistryPage({
                           >
                             {doc.name}
                           </Link>
+                          {doc.isCore && (
+                            <Badge variant="warning" className="ml-1.5 px-1.5 py-0 text-[10px]">Core / VIP</Badge>
+                          )}
                           <div className="text-[11px] text-slate-500 truncate max-w-xs">
-                            {doc.clinicName} • {doc.address}
+                            {doc.practiceType && doc.practiceType !== "CLINIC" && doc.hospitalName ? doc.hospitalName : doc.clinicName} • {doc.address}
                           </div>
+                          {(doc.taggedProducts?.length ?? 0) > 0 && (
+                            <div className="mt-0.5 text-[10px] text-[#C2410C] dark:text-orange-300 truncate max-w-xs" title={doc.taggedProducts!.map((t) => t.brandName).join(", ")}>
+                              Brands: {doc.taggedProducts!.map((t) => t.brandName).join(", ")}
+                            </div>
+                          )}
                         </TableCell>
 
                         <TableCell>
@@ -1322,6 +1343,8 @@ export function DoctorsRegistryPage({
             </div>
           </div>
 
+          <DoctorSfaFields formState={formState} setFormState={setFormState} />
+
           <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 sticky bottom-0 bg-white/95 dark:bg-[#121620]/95 backdrop-blur-sm -mb-4 -mx-6 px-6 py-3.5 z-10">
             <Button variant="outline" size="sm" type="button" onClick={() => setIsCreateOpen(false)}>
               Cancel
@@ -1491,6 +1514,8 @@ export function DoctorsRegistryPage({
             </div>
           </div>
 
+          <DoctorSfaFields formState={formState} setFormState={setFormState} />
+
           <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 sticky bottom-0 bg-white/95 dark:bg-[#121620]/95 backdrop-blur-sm -mb-4 -mx-6 px-6 py-3.5 z-10">
             <Button variant="outline" size="sm" type="button" onClick={() => setEditingDoctor(null)}>
               Cancel
@@ -1580,6 +1605,20 @@ export function DoctorsRegistryPage({
                 <span className="text-slate-400 font-semibold uppercase text-[10px]">Territory & Calls</span>
                 <div className="font-semibold text-slate-900 dark:text-slate-100">{selectedDetails.territoryName}</div>
                 <div className="text-slate-500">{selectedDetails.visitFrequency} calls / month quota</div>
+              </div>
+
+              <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 space-y-1 sm:col-span-2">
+                <span className="text-slate-400 font-semibold uppercase text-[10px]">Practice & Tagged Brands</span>
+                <div className="font-semibold text-slate-900 dark:text-slate-100">
+                  {selectedDetails.practiceType === "HOSPITAL" ? "Hospital" : selectedDetails.practiceType === "NURSING_HOME" ? "Nursing home" : "Own clinic"}
+                  {selectedDetails.hospitalName ? ` — ${selectedDetails.hospitalName}` : ""}
+                  {selectedDetails.isCore ? " • Core / VIP doctor" : ""}
+                </div>
+                <div className="text-slate-500">
+                  {(selectedDetails.taggedProducts?.length ?? 0) > 0
+                    ? selectedDetails.taggedProducts!.map((t) => t.brandName).join(", ")
+                    : "No brands tagged — the whole catalog is shown during visits."}
+                </div>
               </div>
 
               <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 space-y-1">

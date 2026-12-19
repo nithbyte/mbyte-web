@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { VisitPlanTools } from "./VisitPlanTools";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GeofenceVerificationMap } from "./GeofenceVerificationMap";
@@ -177,6 +178,8 @@ export const VisitDetailPane: React.FC<VisitDetailPaneProps> = ({
           mrName={visit.mrName || "Medical Representative"}
           customerAddress={visit.customerAddress}
         />
+
+        <VisitPlanTools visit={visit} />
 
         {/* Rep & Timing Meta Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -57,7 +57,7 @@ export const ProductFormDialog: React.FC<ProductFormDialogProps> = ({
       setQuickCatError(err?.message || "Failed to add category.");
     }
   };
-  const title = isEdit ? `Edit Product: ${productName || ""}` : "Add New Pharmaceutical Product";
+  const title = isEdit ? `Edit Product: ${productName || ""}` : "Add New Brand to Catalog";
   const description = isEdit
     ? "Update brand details, molecule composition, trade pricing, and market status for this formulation."
     : "Register a new formulation in the product catalog. All fields marked with * are required.";

@@ -35,6 +35,10 @@ import {
   ClipboardList,
   MessageSquare,
   Megaphone,
+  Activity,
+  BellRing,
+  Car,
+  Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSidebarStore, useAuthStore } from "@/store";
@@ -146,6 +150,34 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
           ],
         },
         {
+          title: "Field Intelligence",
+          items: [
+            {
+              title: "Field Intelligence",
+              href: "/sfa",
+              icon: Activity,
+              badge: "AI",
+              badgeVariant: "live",
+            },
+            {
+              title: "Call Planner & Reminders",
+              href: "/planner",
+              icon: BellRing,
+            },
+            {
+              title: "Auto TA/DA Allowances",
+              href: "/allowances",
+              icon: Car,
+              featureKey: "expenseManagement",
+            },
+            {
+              title: "Reporting Hierarchy",
+              href: "/hierarchy",
+              icon: Network,
+            },
+          ],
+        },
+        {
           title: "Field Force",
           items: [
             {
@@ -227,7 +259,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
           title: "Catalog & Inventory",
           items: [
             {
-              title: "Products & Visual Aids",
+              title: "Brand Catalogs & Visual Aids",
               href: "/products",
               icon: Package,
             },
@@ -352,6 +384,34 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
           ],
         },
         {
+          title: "Field Intelligence",
+          items: [
+            {
+              title: "Field Intelligence",
+              href: "/sfa",
+              icon: Activity,
+              badge: "AI",
+              badgeVariant: "live",
+            },
+            {
+              title: "Call Planner & Reminders",
+              href: "/planner",
+              icon: BellRing,
+            },
+            {
+              title: "Auto TA/DA Allowances",
+              href: "/allowances",
+              icon: Car,
+              featureKey: "expenseManagement",
+            },
+            {
+              title: "My Team Hierarchy",
+              href: "/hierarchy",
+              icon: Network,
+            },
+          ],
+        },
+        {
           title: "Field Team",
           items: [
             {
@@ -422,7 +482,7 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
           title: "Catalog & Market",
           items: [
             {
-              title: "Products & Visual Aids",
+              title: "Brand Catalogs & Visual Aids",
               href: "/products",
               icon: Package,
             },
@@ -529,9 +589,25 @@ function getRawNavSections(role: CanonicalRole): NavSection[] {
               badgeVariant: "live",
             },
             {
-              title: "Visual Aids & Catalog",
+              title: "Brand Catalogs & Visual Aids",
               href: "/products",
               icon: Package,
+            },
+            {
+              title: "Next-Day Plan & Reminders",
+              href: "/planner",
+              icon: BellRing,
+            },
+            {
+              title: "My TA/DA (auto by km)",
+              href: "/allowances",
+              icon: Car,
+              featureKey: "expenseManagement",
+            },
+            {
+              title: "My Field Reports",
+              href: "/sfa",
+              icon: Activity,
             },
           ],
         },

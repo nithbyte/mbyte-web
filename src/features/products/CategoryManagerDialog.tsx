@@ -94,7 +94,7 @@ export const CategoryManagerDialog: React.FC<CategoryManagerDialogProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Therapeutic Categories Management"
-      description="Create and manage therapeutic lines for organizing your company's pharmaceutical formulations."
+      description="Create and manage therapeutic lines for organizing your company's brand catalogs."
     >
       <div className="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
         {error && (

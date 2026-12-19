@@ -50,6 +50,11 @@ function mapApiDoctor(d: any): Doctor {
     registrationNo: d.registrationNo || undefined,
     createdAt: d.createdAt || undefined,
     updatedAt: d.updatedAt || undefined,
+    practiceType: d.practiceType || "CLINIC",
+    hospitalName: d.hospitalName ?? null,
+    isCore: !!d.isCore,
+    taggedProducts: Array.isArray(d.taggedProducts) ? d.taggedProducts : [],
+    productIds: Array.isArray(d.productIds) ? d.productIds : Array.isArray(d.taggedProducts) ? d.taggedProducts.map((t: any) => t.productId) : [],
   };
 }
 
@@ -154,6 +159,10 @@ export const doctorService = {
         payload.organizationId = effectiveOrgId;
       }
       if (input.email) payload.email = input.email.trim();
+      if (input.practiceType) payload.practiceType = input.practiceType;
+      if (input.hospitalName?.trim()) payload.hospitalName = input.hospitalName.trim();
+      if (input.isCore !== undefined) payload.isCore = !!input.isCore;
+      if (Array.isArray(input.productIds)) payload.productIds = input.productIds;
 
       const res = await apiClient.post<any>("/doctors", payload);
       if (res && res.id) {
@@ -226,6 +235,17 @@ export const doctorService = {
 
     doctorsState[idx] = updated;
     return Promise.resolve(updated);
+  },
+
+  /** Brands tagged to a doctor (shown to the MR during a visit). */
+  async getDoctorProducts(id: string): Promise<import("../types").DoctorTaggedProduct[]> {
+    const res = await apiClient.get<any>(`/doctors/${id}/products`);
+    return Array.isArray(res?.products) ? res.products : Array.isArray(res) ? res : [];
+  },
+
+  async setDoctorProducts(id: string, productIds: string[]): Promise<import("../types").DoctorTaggedProduct[]> {
+    const res = await apiClient.put<any>(`/doctors/${id}/products`, { productIds });
+    return Array.isArray(res?.products) ? res.products : Array.isArray(res) ? res : [];
   },
 
   async getDoctorHistory(id: string): Promise<CustomerHistoryItem[]> {

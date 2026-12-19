@@ -66,7 +66,7 @@ export const ProductCatalogTable: React.FC<ProductCatalogTableProps> = ({
         <div>
           <CardTitle className="text-base font-bold flex items-center gap-2">
             <Package className="h-4 w-4 text-sky-600" />
-            Pharmaceutical Product Catalog
+            Brand Catalog
           </CardTitle>
           <CardDescription>
             Detailed brand formulations, molecular composition, pricing structure, detailing assets, and retail presence
@@ -88,7 +88,7 @@ export const ProductCatalogTable: React.FC<ProductCatalogTableProps> = ({
           <div className="p-8">
             <EmptyState
               title="No Formulations Found"
-              description="No pharmaceutical products match your current search query or category/status filters."
+              description="No brands match your current search query or category/status filters."
               actionLabel="Reset All Filters"
               onAction={onResetFilters}
             />

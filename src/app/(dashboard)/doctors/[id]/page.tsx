@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/table";
 import { analysisService, CustomerFullHistoryData } from "@/services/analysisService";
 import { doctorService } from "@/services/doctorService";
+import { DoctorBrandTagsCard } from "@/features/doctors/DoctorBrandTagsCard";
 import { useCurrentUser } from "@/hooks";
 import { useFilterStore } from "@/store";
 import { normalizeRole } from "@/types";
@@ -511,6 +512,8 @@ export default function DoctorDetailsPage() {
           </div>
         </div>
       </div>
+
+      <DoctorBrandTagsCard doctorId={id} doctorName={doc.name} />
 
       {/* Past Visits & Analysis Filter Bar */}
       <Card>

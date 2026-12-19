@@ -59,6 +59,9 @@ export interface Visit {
   territoryName?: string;
   plannedDate: string;
   scheduledDate?: string;
+  /** Original date when the call has been moved. */
+  rescheduledFrom?: string | null;
+  rescheduleReason?: string | null;
   plannedStartTime?: string;
   scheduledStartTime?: string;
   plannedEndTime?: string;

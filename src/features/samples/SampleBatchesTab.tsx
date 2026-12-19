@@ -69,7 +69,7 @@ export const SampleBatchesTab: React.FC<SampleBatchesTabProps> = ({
                   <EmptyState
                     icon={FlaskConical}
                     title="No batches registered"
-                    description="Register a new pharmaceutical sample batch using the button above."
+                    description="Register a new brand sample batch using the button above."
                   />
                 </TableCell>
               </TableRow>

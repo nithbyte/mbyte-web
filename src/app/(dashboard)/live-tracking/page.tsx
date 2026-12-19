@@ -18,6 +18,8 @@ import {
   type StreamConnectionStatus,
 } from "@/services/routeTrackingService";
 import { formatOperatingDateDisplay, getLocalTodayDate, cn } from "@/lib/utils";
+import { StreetView360Dialog, WhereIsButton } from "@/features/live-tracking/StreetView360";
+import { consumeDeepLink } from "@/lib/deep-link";
 import {
   Radio,
   Navigation,
@@ -81,6 +83,14 @@ export default function LiveTrackingPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [streamStatus, setStreamStatus] = useState<StreamConnectionStatus>("CONNECTING");
   const [selectedMrId, setSelectedMrId] = useState<string | null>(null);
+  const [streetViewOpen, setStreetViewOpen] = useState(false);
+  // Deep link from reports: /live-tracking?mrId=...&view=street
+  const deepLinkRef = useRef<{ mrId: string | null; street: boolean }>({ mrId: null, street: false });
+  useEffect(() => {
+    const sp = consumeDeepLink("/live-tracking");
+    deepLinkRef.current = { mrId: sp.get("mrId") || sp.get("mr"), street: sp.get("view") === "street" };
+    if (deepLinkRef.current.mrId) setSelectedMrId(deepLinkRef.current.mrId);
+  }, []);
   const [search, setSearch] = useState("");
   const [filterMode, setFilterMode] = useState<"ALL" | "ENABLED" | "LIVE" | "DISABLED">("ALL");
 
@@ -120,12 +130,6 @@ export default function LiveTrackingPage() {
     setShowVisits(true);
   }, []);
 
-  // Read optional ?mr=<id> query param
-  useEffect(() => {
-    if (!isMounted || typeof window === "undefined") return;
-    const mrParam = new URLSearchParams(window.location.search).get("mr");
-    if (mrParam) setSelectedMrId(mrParam);
-  }, [isMounted]);
 
   // Fetch initial fleet snapshot (and re-fetch when territory or date changes)
   const loadSnapshot = useCallback(
@@ -300,6 +304,13 @@ export default function LiveTrackingPage() {
     }, stepMs);
     return () => clearInterval(timer);
   }, [isPlaybackMode, isPlaying, playbackSpeed, selectedMr]);
+
+  useEffect(() => {
+    if (deepLinkRef.current.street && selectedMr && selectedMr.latitude !== null) {
+      deepLinkRef.current.street = false;
+      setStreetViewOpen(true);
+    }
+  }, [selectedMr]);
 
   // Reset playback and selected visit when switching MR
   useEffect(() => {
@@ -776,6 +787,7 @@ export default function LiveTrackingPage() {
                       <Stethoscope className="h-3.5 w-3.5" />
                       Visits ({selectedMr.visitPins.length})
                     </Button>
+                    <WhereIsButton onClick={() => setStreetViewOpen(true)} disabled={selectedMr.latitude === null || selectedMr.longitude === null} />
                     {selectedMr.latitude !== null && selectedMr.longitude !== null && (
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${selectedMr.latitude},${selectedMr.longitude}`}
@@ -1041,6 +1053,18 @@ export default function LiveTrackingPage() {
           )}
         </div>
       </div>
+      {selectedMr && (
+        <StreetView360Dialog
+          open={streetViewOpen}
+          onClose={() => setStreetViewOpen(false)}
+          name={selectedMr.name}
+          lat={selectedMr.latitude}
+          lng={selectedMr.longitude}
+          heading={selectedMr.heading}
+          capturedAt={selectedMr.lastKnownAt}
+          accuracy={selectedMr.accuracy}
+        />
+      )}
     </div>
   );
 }

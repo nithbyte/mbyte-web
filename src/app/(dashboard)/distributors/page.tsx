@@ -233,7 +233,7 @@ export default function DistributorsPage() {
     e.preventDefault();
     const errors: Record<string, string> = {};
     if (!stockForm.distributorId) errors.distributorId = "Please select a target stockist.";
-    if (!stockForm.productId) errors.productId = "Please select a pharmaceutical product.";
+    if (!stockForm.productId) errors.productId = "Please select a brand from the catalog.";
     const minQty = stockForm.mode === "SET" ? 0 : 1;
     if (stockForm.quantity === undefined || isNaN(Number(stockForm.quantity)) || Number(stockForm.quantity) < minQty) {
       errors.quantity = minQty === 0 ? "Counted quantity must be 0 or greater." : "Quantity must be at least 1.";
@@ -1329,7 +1329,7 @@ export default function DistributorsPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                Pharmaceutical Product *
+                Brand (from catalog) *
               </label>
               <select
                 id="stock-product"

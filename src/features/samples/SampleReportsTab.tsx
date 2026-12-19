@@ -36,7 +36,7 @@ export const SampleReportsTab: React.FC<SampleReportsTabProps> = ({
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h3 className="text-base font-bold text-foreground">Pharmaceutical Sample Inventory Summary Report</h3>
+          <h3 className="text-base font-bold text-foreground">Brand Catalog Sample Inventory Summary Report</h3>
           <p className="text-xs text-muted-foreground">
             Consolidated balance breakdown, batch expiries, physician distribution volumes, and audit trails.
           </p>

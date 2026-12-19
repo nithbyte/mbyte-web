@@ -14,6 +14,8 @@ import { normalizeRole, type AppFeatures } from "@/types";
 import { getTenantSubdomain, getRootDomain, buildTenantSubdomainUrl, buildRootLoginUrl } from "@/lib/subdomain";
 import { cn } from "@/lib/utils";
 import { PageTransition } from "./page-transition";
+// Evaluated with the shell so the first URL (with its query) is captured before hydration drops it.
+import "@/lib/deep-link";
 
 const MR_RESTRICTED_PREFIXES = [
   "/orders",
@@ -41,6 +43,10 @@ const SUPER_ADMIN_RESTRICTED_PREFIXES = [
   "/product-presence",
   "/commercial",
   "/reports",
+  "/sfa",
+  "/planner",
+  "/allowances",
+  "/hierarchy",
 ];
 
 const FEATURE_ROUTE_MAPPING: Array<{ prefix: string; featureKey: keyof AppFeatures; label: string }> = [
@@ -61,6 +67,7 @@ const FEATURE_ROUTE_MAPPING: Array<{ prefix: string; featureKey: keyof AppFeatur
   { prefix: "/campaigns", featureKey: "campaigns", label: "Campaigns" },
   { prefix: "/training", featureKey: "training", label: "Training & Quizzes" },
   { prefix: "/surveys", featureKey: "surveys", label: "Surveys & Feedback" },
+  { prefix: "/allowances", featureKey: "expenseManagement", label: "Field Expense Claims (TA/DA)" },
   { prefix: "/reports", featureKey: "reports", label: "Reports & Analytics" },
 ];
 
@@ -172,7 +179,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       typeof window !== "undefined"
     ) {
       // Never carry super admin paths (/companies, /admin) into the tenant subdomain!
-      const safePath = pathname.startsWith("/companies") || pathname.startsWith("/admin") ? "/" : pathname;
+      const isPlatformPath = pathname.startsWith("/companies") || pathname.startsWith("/admin");
+      // Keep the query and hash so deep links (e.g. /live-tracking?mrId=…) survive the hop.
+      const safePath = isPlatformPath ? "/" : `${pathname}${window.location.search}${window.location.hash}`;
       const destination = buildTenantSubdomainUrl(userOrgSlug, safePath);
       if (window.location.href !== destination) {
         window.location.href = destination;

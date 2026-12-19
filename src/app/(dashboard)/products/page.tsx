@@ -301,7 +301,7 @@ export default function ProductsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Pharmaceutical Product Management & Formulations"
+        title="Brand Catalogs & Formulations"
         description="Comprehensive SKU registry, category classification, commercial price structures, detailing visual aids, and field presence audits."
         badge={<Badge variant="default">{totalProducts} Formulations Listed</Badge>}
         actions={
