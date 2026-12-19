@@ -13,7 +13,7 @@ const RESERVED_SUBDOMAINS = new Set([
   "cdn",
 ]);
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const hostname = host.split(":")[0].toLowerCase();
 

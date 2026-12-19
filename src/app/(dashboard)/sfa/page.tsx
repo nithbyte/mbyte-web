@@ -67,7 +67,23 @@ function FieldIntelligence() {
         title="Field Intelligence"
         description={isMr ? "Your own call reports, missed calls, core doctors and brand coverage." : "Sales force reports for everyone who reports to you: calls, coverage, tour programme, brands, joint working and DCR integrity."}
       />
-      <nav aria-label="Reports" className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/70 p-2 dark:border-white/10 dark:bg-[#161D2F]/60">
+      <label className="block md:hidden">
+        <span className="mb-1 block text-[11px] font-semibold text-slate-500">Report</span>
+        <select
+          value={active.key}
+          onChange={(e) => router.replace(`${pathname}?tab=${e.target.value}`, { scroll: false })}
+          className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        >
+          {groups.map((g) => (
+            <optgroup key={g} label={g}>
+              {tabs.filter((t) => t.group === g).map((t) => (
+                <option key={t.key} value={t.key}>{t.label}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <nav aria-label="Reports" className="hidden md:flex flex-wrap gap-x-5 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/70 p-2 dark:border-white/10 dark:bg-[#161D2F]/60">
         {groups.map((g) => (
           <div key={g} className="flex flex-wrap items-center gap-1">
             <span className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">{g}</span>
